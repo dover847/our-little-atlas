@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ModernAtlas } from "./modern-atlas";
 import "./modern-atlas.css";
 export const dynamic = "force-dynamic";
-const tabs=new Set(["library","journal","weather","capsules","memories","understanding","ideas","notes"]);
+const tabs=new Set(["library","journal","weather","capsules","memories","understanding","ideas","notes","play"]);
 export default async function AtlasSectionsPage({
  searchParams,
 }:{searchParams:Promise<{tab?:string;activity?:string}>}){
