@@ -18,7 +18,7 @@ type AtlasState={
  ideas:AtlasEntry[];mirrors:AtlasEntry[];clarity:AtlasEntry[];assumptions:AtlasEntry[];
  spins:{id:number;who:string;at:string}[];
 };
-type NavTab="library"|"journal"|"weather"|"capsules"|"memories"|"understanding"|"ideas"|"notes";
+type NavTab="library"|"journal"|"weather"|"capsules"|"memories"|"understanding"|"ideas"|"notes"|"play";
 const sections:{id:NavTab;name:string;icon:typeof BookOpen;hint:string}[]=[
  {id:"library",name:"Our Atlas",icon:Compass,hint:"Activities & notes"},
  {id:"journal",name:"Our Journal",icon:BookOpen,hint:"Words and replies"},
@@ -27,8 +27,36 @@ const sections:{id:NavTab;name:string;icon:typeof BookOpen;hint:string}[]=[
  {id:"memories",name:"Memory Gallery",icon:Images,hint:"What time has given us"},
  {id:"understanding",name:"Understanding",icon:Heart,hint:"Clarity & recognition"},
  {id:"ideas",name:"Our Ideas",icon:Lightbulb,hint:"Possibilities to explore"},
+ {id:"play",name:"Play Together",icon:Sparkles,hint:"Small adventures for two"},
  {id:"notes",name:"Shared Writing",icon:Feather,hint:"Our private studio"},
 ];
+const playDecks = {
+ "Curiosity · 好奇": [
+  ["An object with a secret", "藏着故事的物品", "Find an object near you. Let the other ask three questions before you tell its story.", "各自找一个身边的物品，让对方问三个问题，再讲述它的故事。"],
+  ["A different universe", "另一个宇宙", "Invent an alternate version of today. What small change would have made it completely different?", "想象另一个版本的今天。哪一个小变化会让它完全不同？"],
+  ["Teach me something", "教我一件事", "Take turns teaching something in three minutes. The listener gets one question.", "轮流用三分钟教对方一件事，听的人可以提一个问题。"],
+  ["Three doors", "三扇门", "Imagine three doors: one to the past, one to the future, one to somewhere unknown. Which would you open and why?", "想象三扇门，分别通向过去、未来和未知。你会打开哪一扇？为什么？"],
+ ],
+ "Creativity · 创意": [
+  ["A story in six lines", "六行故事", "Take turns adding one sentence to a story. Stop at six and give it a title together.", "轮流为故事添加一句话，写到六句后一起取个标题。"],
+  ["Two photographs, one title", "两张照片，一个标题", "Each take a photograph of your surroundings, then invent a title that connects both pictures.", "各自拍一张周围的照片，再一起想一个能连接两张照片的标题。"],
+  ["A tiny imaginary café", "想象中的小咖啡馆", "Design a café together: one chooses the menu, the other chooses the atmosphere. Then switch.", "一起设计一家咖啡馆：一个人选菜单，另一个人设计氛围，然后交换。"],
+  ["Our invented word", "我们创造的词", "Make up a word for a feeling or experience that has no convenient name. Give it a definition.", "为一种难以命名的感受或经历创造一个词，并为它下定义。"],
+ ],
+ "Adventure · 探索": [
+  ["The mystery destination", "神秘目的地", "Each choose a place without naming it. Give three clues and let the other guess.", "各自选一个地方，不说名字，给出三个线索让对方猜。"],
+  ["A shared tasting", "一起品尝", "Choose a food or drink you can both find. Taste it separately and compare your descriptions.", "选一种两人都能找到的食物或饮品，各自品尝，再比较感受。"],
+  ["Five-minute expedition", "五分钟探险", "Walk for five minutes somewhere safe and bring back one observation you would usually overlook.", "在安全的地方散步五分钟，分享一个平时容易忽略的发现。"],
+  ["Build a future afternoon", "设计未来的下午", "One chooses the place, the other chooses an activity. Together imagine the afternoon.", "一个人选地点，另一个人选活动，一起想象那个下午。"],
+ ],
+ "Reflection · 思考": [
+  ["Two interpretations", "两种理解", "Choose an ordinary experience and describe it from two very different perspectives.", "选择一件日常小事，试着从两个截然不同的角度描述它。"],
+  ["Something that changed", "有所改变", "Share one idea you have reconsidered recently and what helped you see it differently.", "分享最近重新思考过的一个观点，以及是什么让你有了新的理解。"],
+  ["A small appreciation", "小小的欣赏", "Name something you appreciate about the other person's way of seeing the world, with a specific example.", "举一个具体例子，说说你欣赏对方看待世界的哪一种方式。"],
+  ["The future postcard", "未来的明信片", "Write two lines to your future selves about what you would like to keep discovering.", "给未来的自己写两句话，记录还想继续探索的事。"],
+ ],
+} as const;
+type PlayDeck=keyof typeof playDecks;
 function formatDate(value:unknown){
  const date=new Date(String(value||""));
  return Number.isNaN(date.valueOf())?"":date.toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -76,6 +104,13 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
  const [answerDrafts,setAnswerDrafts]=useState<Record<string,string>>({});
  const [moodEmoji,setMoodEmoji]=useState("✨");
  const [journalType,setJournalType]=useState("Memory");
+ const [journalSearch,setJournalSearch]=useState("");
+ const [journalFilter,setJournalFilter]=useState("all");
+ const [favoritesOnly,setFavoritesOnly]=useState(false);
+ const [playDeck,setPlayDeck]=useState<PlayDeck>("Curiosity · 好奇");
+ const [playIndex,setPlayIndex]=useState(0);
+ const [playDraft,setPlayDraft]=useState("");
+ const playCard=playDecks[playDeck][playIndex % playDecks[playDeck].length];
  useEffect(()=>{setTab(initialTab as NavTab);},[initialTab]);
  useEffect(()=>{if(initialActivity)setChosen(initialActivity);},[initialActivity]);
  async function refresh(){
@@ -99,8 +134,9 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
  const categories=useMemo(()=>[...new Set(activities.map(a=>a.category))].sort(),[activities]);
  const visible=useMemo(()=>activities.filter(a=>
   (category==="all"||a.category===category)&&
+  (!favoritesOnly||!!data?.favorites?.includes(a.id))&&
   (a.title+" "+a.description+" "+a.category).toLowerCase().includes(search.toLowerCase().trim())
- ),[activities,category,search]);
+ ),[activities,category,search,favoritesOnly,data?.favorites]);
  const selected=activities.find(a=>a.id===chosen);
  useEffect(()=>{
   if(!data||chosen===null)return;
@@ -201,6 +237,26 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
   <Link className="atlas-action-link" href={"/atlas/writing"}>Open our shared writing studio <ChevronRight size={16}/></Link>
   <Link className="atlas-action-link secondary" href={"/atlas/writing#activity"}>See our activity and notifications <ChevronRight size={16}/></Link>
  </div>;
+ if(tab==="play")return <div className="atlas-feature-panel">
+  <div className="atlas-feature-heading"><Sparkles/><div><h2>Play together · 一起玩</h2><p>Small adventures to share from anywhere. 自由参与，无需计分。</p></div></div>
+  <div className="atlas-segmented" style={{flexWrap:"wrap"}}>{(Object.keys(playDecks) as PlayDeck[]).map(deck=><button type="button" key={deck} aria-pressed={deck===playDeck} className={deck===playDeck?"chosen":""} onClick={()=>{setPlayDeck(deck);setPlayIndex(0);}}>{deck}</button>)}</div>
+  <article className="atlas-story-card" style={{marginTop:16,padding:22,background:"linear-gradient(135deg,#fffaf2,#f3e9f4)",color:"#483e48"}}>
+   <span className="atlas-item-type">DISCOVERY CARD · {playIndex+1} / {playDecks[playDeck].length}</span>
+   <h3 style={{fontSize:26,marginTop:10}}>{playCard[0]}</h3><p lang="zh-Hans" style={{marginTop:6,fontSize:15}}>{playCard[1]}</p>
+   <p style={{lineHeight:1.6,marginTop:12}}>{playCard[2]}</p><p lang="zh-Hans" style={{lineHeight:1.6,marginTop:8}}>{playCard[3]}</p>
+   <div className="atlas-item-actions" style={{marginTop:14,flexWrap:"wrap",gap:10}}>
+    <button type="button" onClick={()=>setPlayIndex(i=>(i+1)%playDecks[playDeck].length)}>Next card · 下一张 <ChevronRight size={15}/></button>
+    <button type="button" disabled={busy} onClick={()=>void perform("idea",{title:playCard[0],text:playCard[2]+"\\n"+playCard[3]})}>Save as a shared plan <Heart size={16}/></button>
+   </div>
+  </article>
+  <form className="atlas-entry-form" onSubmit={async e=>{e.preventDefault();if(!playDraft.trim())return;const ok=await perform("journal",{type:"Reflection",title:playCard[0],text:playCard[2]+"\\n\\n"+playDraft.trim()});if(ok)setPlayDraft("");}}>
+   <h3>Keep what you discover · 记录发现</h3>
+   <label>Our thoughts, answers or discoveries<textarea value={playDraft} onChange={e=>setPlayDraft(e.target.value)} maxLength={4500} rows={5} required placeholder="What did we discover together?"/></label>
+   <button className="atlas-submit" disabled={busy||!playDraft.trim()}>Save to our journal <Heart size={16}/></button>
+  </form>
+  <Link className="atlas-action-link" href="/atlas?tab=journal">Read or reply to our discoveries <ChevronRight size={16}/></Link>
+  <Link className="atlas-action-link secondary" href="/wheel">Try our shared activity wheel <Orbit size={16}/></Link>
+ </div>;
  if(tab==="library")return <>
   <div className="atlas-feature-panel">
    <div className="atlas-feature-heading"><Compass/><div><h2>An atlas of possibilities</h2><p>Choose an activity, discover our notes, or add it to our favorites.</p></div></div>
@@ -210,6 +266,7 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
      <option value="all">Every category</option>{categories.map(c=><option key={c}>{c}</option>)}
     </select>
    </div>
+   <button type="button" className="atlas-load-more" aria-pressed={favoritesOnly} onClick={()=>{setFavoritesOnly(v=>!v);setShowCount(24)}}>{favoritesOnly?"Show all activities":"♡ Show our favorites"}</button>
    <p className="atlas-count">{visible.length} shared adventures · <Link href="/wheel">Let the wheel choose <Orbit size={13}/></Link></p>
    <div className="atlas-activity-grid">{visible.slice(0,showCount).map(a=><article key={a.id} className="atlas-activity-card">
       <span className="atlas-item-type">{a.category}</span><h3>{a.title}</h3><p>{a.description}</p>
@@ -233,7 +290,9 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
     <button className="atlas-submit" disabled={busy} onClick={()=>void perform("note",{id:selected.id,text:notesDraft})}>Save my notes ♡</button>
    </section></div>}
  </>;
- if(tab==="journal")return <>
+ if(tab==="journal"){
+ const entries=(data?.journal||[]).filter(entry=>(journalFilter==="all"||String(entry.type||"Memory")===journalFilter)&&[entry.title,entry.text,entry.who,entry.mood].some(value=>String(value||"").toLowerCase().includes(journalSearch.trim().toLowerCase())));
+ return <>
   <div className="atlas-feature-panel">
    <div className="atlas-feature-heading"><BookOpen/><div><h2>Our journal</h2><p>Letters, moments, reflections, questions—kept in one place.</p></div></div>
    <form className="atlas-entry-form" onSubmit={e=>void handleForm(e,"journal",{type:journalType})}>
@@ -248,8 +307,9 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
     <button className="atlas-submit" disabled={busy}>Save this page <Heart size={16}/></button>
    </form>
   </div>
-  <div className="atlas-section-title"><h2>Our pages</h2><span>{(data?.journal||[]).length} entries</span></div>
-  <div className="atlas-entry-stack">{(data?.journal||[]).slice(0,100).map(entry=><article className="atlas-story-card" key={entry.id}>
+  <div className="atlas-section-title"><h2>Our pages</h2><span>{entries.length} of {(data?.journal||[]).length} entries</span></div>
+  <div className="atlas-filterbar"><label className="atlas-search"><Search size={17}/><input aria-label="Search journal" placeholder="Find a memory, thought or letter…" value={journalSearch} onChange={e=>setJournalSearch(e.target.value)}/></label><select aria-label="Filter journal kind" value={journalFilter} onChange={e=>setJournalFilter(e.target.value)}><option value="all">Every kind</option>{["Memory","Letter","Reflection","Poem","Question","Gratitude","Interpretation"].map(t=><option key={t}>{t}</option>)}</select></div>
+  <div className="atlas-entry-stack">{entries.map(entry=><article className="atlas-story-card" key={entry.id}>
    <span className="atlas-item-type">{String(entry.type||"Memory")}</span>
    <small>{entry.who} · {formatDate(entry.at)}{entry.mood?" · "+entry.mood:""}</small>
    <h3>{entry.title||"An untitled thought"}</h3>
@@ -257,8 +317,8 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
    {(entry.comments||[]).map((c:AtlasEntry)=><p key={c.id} className="atlas-story-comment"><strong>{c.who}</strong> {c.text}</p>)}
    {replyBox(entry,"journal-comment")}
   </article>)}</div>
-  {!(data?.journal||[]).length&&<p className="atlas-empty">Our first page is waiting to be written.</p>}
- </>;
+  {!entries.length&&<p className="atlas-empty">{(data?.journal||[]).length?"No pages match this search.":"Our first page is waiting to be written."}</p>}
+ </>; }
  if(tab==="weather")return <>
   <div className="atlas-feature-panel">
    <div className="atlas-feature-heading"><CloudSun/><div><h2>Our emotional weather</h2><p>Two different skies, understood without assumptions.</p></div></div>
@@ -315,6 +375,7 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
  if(tab==="memories"){
   const photos=(data?.capsules||[]).filter(c=>!c.sealed && typeof c.photo==="string" && /^https:\/\//.test(c.photo));
   const memories=(data?.journal||[]).filter(c=>c.type==="Memory");
+  const journey=[...memories.map(m=>({id:"journal-"+m.id,at:m.at,who:m.who,title:String(m.title||"A little memory"),kind:"Memory",text:String(m.text||"")})),...(data?.capsules||[]).filter(c=>!c.sealed).map(c=>({id:"capsule-"+c.id,at:String(c.openAt||c.at),who:c.who,title:String(c.title||"A time capsule"),kind:"Opened capsule",text:String(c.message||"")}))].sort((a,b)=>(Date.parse(b.at)||0)-(Date.parse(a.at)||0));
   return <div className="atlas-feature-panel">
     <div className="atlas-feature-heading"><Images/><div><h2>Our memory gallery</h2><p>Already-opened photographs and our written memories.</p></div></div>
     <button type="button" className="atlas-load-more" onClick={exportMemories}>Export opened memories as JSON</button>
@@ -322,6 +383,11 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
     <div className="atlas-memory-grid">{photos.map(c=><article key={c.id} className="atlas-memory-tile">
      <img src={String(c.photo)} alt={"A memory: "+c.title}/><div><strong>{c.title}</strong><small>{formatDate(c.at)}</small></div>
     </article>)}</div>
+    <div className="atlas-section-title"><h2>Our journey through time</h2><span>{journey.length} moments</span></div>
+    <div style={{borderLeft:"2px solid var(--atlas-accent,#c99477)",margin:"12px 0 24px 8px",paddingLeft:16,display:"grid",gap:14}}>
+     {journey.map(m=><details key={m.id} className="atlas-story-card" style={{position:"relative"}}><span aria-hidden="true" style={{position:"absolute",left:-23,top:23,width:12,height:12,borderRadius:"50%",background:"var(--atlas-accent,#c99477)"}}/><summary style={{cursor:"pointer",lineHeight:1.5}}><small>{formatDate(m.at)} · {m.who} · {m.kind}</small><br/><strong>{m.title}</strong></summary><p className="atlas-story-text" style={{marginTop:12}}>{m.text}</p></details>)}
+     {!journey.length&&<p className="atlas-empty">The next chapter is yours to write.</p>}
+    </div>
     <div className="atlas-section-title"><h2>Memories in words</h2><span>{memories.length}</span></div>
     <div className="atlas-entry-stack">{memories.map(m=><article className="atlas-story-card" key={m.id}>
       <small>{m.who} · {formatDate(m.at)}</small><h3>{m.title||"A little memory"}</h3><p className="atlas-story-text">{m.text}</p>
