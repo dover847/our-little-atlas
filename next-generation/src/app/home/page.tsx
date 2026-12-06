@@ -115,12 +115,13 @@ export default async function AtlasHome() {
           <p lang="zh-Hans" style={{fontSize:13,lineHeight:1.6,color:"#635665",marginTop:6}}>{discovery.cn}</p>
           <div style={{display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",marginTop:14}}>
             <Link href={discovery.href} style={{display:"inline-flex",alignItems:"center",gap:5,minHeight:44,padding:"8px 13px",borderRadius:12,background:"#76566e",color:"#fff",fontSize:12,fontWeight:600}}>{discovery.action} <ChevronRight size={15}/></Link>
-            <Link href="/wheel" style={{display:"inline-flex",alignItems:"center",gap:5,minHeight:44,padding:"8px 10px",fontSize:12,color:"#76566e"}}><Orbit size={15}/> Surprise us</Link>
+            <Link href="/atlas?tab=play" style={{display:"inline-flex",alignItems:"center",gap:5,minHeight:44,padding:"8px 10px",fontSize:12,color:"#76566e"}}><Orbit size={15}/> Play together</Link>
           </div>
           <p style={{fontSize:11,lineHeight:1.4,marginTop:8,color:"#70626e"}}>A new idea each day. No streaks, no deadlines. · 每日新灵感，自由参与。</p>
         </section>
 
         <section className="ala-features" aria-label="Our shared Atlas features">
+          <Link href="/atlas?tab=play" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Orbit size={27}/></div><div><strong>Play Together · 一起玩</strong><p>16 little adventures for two curious minds</p></div><ChevronRight size={17}/></Link>
           <div className="ala-feature-grid">
             {tiles.map(({title,icon:Icon,tab,color})=>(
               <Link key={title} href={tab==="wheel"?"/wheel":"/atlas?tab=" + tab} className={"ala-tile ala-" + color}>
