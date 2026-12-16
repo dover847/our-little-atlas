@@ -16,7 +16,7 @@ export default async function CartographyPage(){
  if(error||!member)redirect("/space");
  return <div className="atlas-modern-app"><SharedThemeSync/><PresencePulse spaceId={member.space_id as string} quiet/>
  <header className="atlas-modern-header"><Link href="/home" className="atlas-modern-back" aria-label="Home"><ArrowLeft size={19}/></Link><div className="atlas-modern-brand"><strong>Our Little Atlas ✧</strong><small>THE CARTOGRAPHY OF US</small></div><div className="atlas-modern-header-tools"><Link href="/appearance" aria-label="Appearance"><Palette size={19}/></Link></div></header>
- <div className="atlas-modern-hero"><div className="atlas-modern-overline"><Heart size={14}/> A LIVING MAP</div><h1>The Cartography of Us</h1><p>我们的联结地图 · Two independent perspectives, one shared space.</p></div>
+ <div className="atlas-modern-hero"><div className="atlas-modern-overline"><Heart size={14}/> A LIVING MAP</div><h1>The Cartography of Us</h1><p>Two independent perspectives, one shared space.</p></div>
  <main className="atlas-modern-main"><Cartography/></main>
  <nav className="atlas-modern-bottom" aria-label="App navigation"><Link href="/home"><Map size={19}/>Home</Link><Link href="/wheel"><Orbit size={19}/>Wheel</Link><Link className="selected" href="/atlas"><Compass size={19}/>Atlas</Link><Link href="/atlas/writing"><Feather size={19}/>Writing</Link><Link href="/appearance"><Palette size={19}/>Settings</Link></nav></div>;
 }

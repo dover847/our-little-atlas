@@ -75,8 +75,24 @@ export function updateLegacy(
       state.cartography.answers ||= {};
       const answers=state.cartography.answers[id] ||= {};
       if((answers[who]?.version||null)!==(body.version||null))fail("Your saved response changed on another device. Copy your draft and reload before saving.");
+      const previous=answers[who];
+      if(previous&&(previous.choice!==choice||previous.reflection!==reflection)){
+        const history=list(state.cartography,"history");
+        history.unshift({id:randomUUID(),item:id,who,choice:previous.choice,reflection:previous.reflection,at:previous.at,changedAt:iso()});
+        state.cartography.history=history.slice(0,1500);
+      }
       if(!choice&&!reflection.trim())delete answers[who];
       else answers[who]={choice,reflection,at:iso(),version:randomUUID()};
+      category="shared update";break;
+    }
+    case "cartography-comment": {
+      const item=typeof body.item==="string"?body.item:"";
+      const text=typeof body.text==="string"?max(body.text,2000):"";
+      if(!cartographyItems.has(item)||!text.trim())fail("Choose a topic and write a comment");
+      state.cartography ||= {answers:{},notes:[]};
+      const comments=list(state.cartography,"comments");
+      if(comments.length>=5000)fail("Comment limit reached");
+      comments.unshift(newEntry({item,text}));
       category="shared update";break;
     }
     case "cartography-note": {

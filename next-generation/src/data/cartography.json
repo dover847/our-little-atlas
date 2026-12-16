@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-16",
+  "edition": "2026-12-17-expanded",
   "choices": [
     [
       "A",
@@ -1026,6 +1026,493 @@
           "id": "e29-20",
           "en": "In my own words, our connection is…",
           "zh": "用我自己的话说，我们的联结是……"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "en": "27 connection questions",
+      "zh": "27 个联结问题",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "questions-1",
+          "en": "First impressions",
+          "zh": "初次印象",
+          "prompt": "What did you notice when we first met? / 初识时，你注意到了什么？"
+        },
+        {
+          "id": "questions-2",
+          "en": "The beginning",
+          "zh": "联结的开始",
+          "prompt": "When did our conversations begin to feel meaningful? / 什么时候我们的交流开始有了意义？"
+        },
+        {
+          "id": "questions-3",
+          "en": "Recognition",
+          "zh": "相互认可",
+          "prompt": "When do you feel seen as yourself? / 什么时候你觉得真实的自己被看见？"
+        },
+        {
+          "id": "questions-4",
+          "en": "Curiosity",
+          "zh": "好奇心",
+          "prompt": "What makes you curious about the other person? / 什么让你对对方产生好奇？"
+        },
+        {
+          "id": "questions-5",
+          "en": "Ease",
+          "zh": "自然与轻松",
+          "prompt": "What makes communication feel easy or difficult? / 什么让沟通变得轻松或困难？"
+        },
+        {
+          "id": "questions-6",
+          "en": "Emotional experience",
+          "zh": "情感体验",
+          "prompt": "What feelings arise in our interactions? / 我们的互动让你产生怎样的感受？"
+        },
+        {
+          "id": "questions-7",
+          "en": "Emotional intimacy",
+          "zh": "情感亲密",
+          "prompt": "What personal sharing feels natural to you? / 怎样的个人分享让你觉得自然？"
+        },
+        {
+          "id": "questions-8",
+          "en": "Intellectual companionship",
+          "zh": "思想陪伴",
+          "prompt": "What do you enjoy exploring together? / 你喜欢一起探索什么？"
+        },
+        {
+          "id": "questions-9",
+          "en": "Trust",
+          "zh": "信任",
+          "prompt": "What experiences have shaped your trust, if any? / 哪些经历影响了你的信任感？"
+        },
+        {
+          "id": "questions-10",
+          "en": "Safety",
+          "zh": "安全感",
+          "prompt": "When do you feel safe expressing yourself? / 什么时候你觉得可以安心表达？"
+        },
+        {
+          "id": "questions-11",
+          "en": "Understanding",
+          "zh": "理解",
+          "prompt": "What feels understood, and what remains unclear? / 哪些方面被理解了，哪些仍不明确？"
+        },
+        {
+          "id": "questions-12",
+          "en": "Affection",
+          "zh": "温情",
+          "prompt": "How do you experience and express affection? / 你如何体验和表达温情？"
+        },
+        {
+          "id": "questions-13",
+          "en": "Different expressions",
+          "zh": "不同的表达方式",
+          "prompt": "Which expressions feel welcome or uncomfortable? / 哪些表达让你觉得舒服或不舒服？"
+        },
+        {
+          "id": "questions-14",
+          "en": "Playfulness",
+          "zh": "玩乐",
+          "prompt": "Which kinds of humor or play feel enjoyable? / 哪些幽默或玩乐方式让你感到愉快？"
+        },
+        {
+          "id": "questions-15",
+          "en": "Reciprocity",
+          "zh": "相互回应",
+          "prompt": "What does giving and receiving feel like to you? / 给予与接受对你来说是什么感受？"
+        },
+        {
+          "id": "questions-16",
+          "en": "Goodwill",
+          "zh": "善意",
+          "prompt": "What does wanting good things for each other mean to you? / 希望对方过得好，对你意味着什么？"
+        },
+        {
+          "id": "questions-17",
+          "en": "Independence",
+          "zh": "独立性",
+          "prompt": "How does our connection coexist with your independent life? / 我们的联结如何与你独立的生活共存？"
+        },
+        {
+          "id": "questions-18",
+          "en": "Boundaries",
+          "zh": "边界",
+          "prompt": "What boundaries and freedoms matter to you? / 哪些边界或自由对你很重要？"
+        },
+        {
+          "id": "questions-19",
+          "en": "Availability",
+          "zh": "情感可及性",
+          "prompt": "How does your energy or availability change across circumstances? / 不同情境下，你的精力和情感可及性如何变化？"
+        },
+        {
+          "id": "questions-20",
+          "en": "Distance",
+          "zh": "距离",
+          "prompt": "How does physical distance affect your experience? / 地理距离如何影响你的体验？"
+        },
+        {
+          "id": "questions-21",
+          "en": "Communication rhythm",
+          "zh": "沟通节奏",
+          "prompt": "What pattern of contact feels sustainable? / 怎样的联络节奏让你觉得可持续？"
+        },
+        {
+          "id": "questions-22",
+          "en": "Misunderstandings",
+          "zh": "误解",
+          "prompt": "What helps when our interpretations differ? / 当我们的理解不同时，什么会有帮助？"
+        },
+        {
+          "id": "questions-23",
+          "en": "Growth",
+          "zh": "成长",
+          "prompt": "What have you learned about yourself, if anything? / 你对自己有了哪些新认识？"
+        },
+        {
+          "id": "questions-24",
+          "en": "Shared creations",
+          "zh": "共同创造",
+          "prompt": "What have we made or explored that you value? / 我们共同创造或探索了什么令你珍视的事物？"
+        },
+        {
+          "id": "questions-25",
+          "en": "Continuity",
+          "zh": "持续性",
+          "prompt": "What would you enjoy preserving over time? / 随着时间推移，你愿意珍惜什么？"
+        },
+        {
+          "id": "questions-26",
+          "en": "Uncertainty",
+          "zh": "不确定性",
+          "prompt": "What would you prefer to leave undefined? / 哪些部分你愿意保持未定义？"
+        },
+        {
+          "id": "questions-27",
+          "en": "Your own description",
+          "zh": "你自己的描述",
+          "prompt": "How would you describe our connection in your own words today? / 今天，你会如何用自己的话描述我们的联结？"
+        }
+      ]
+    },
+    {
+      "id": "affection",
+      "en": "The evolving language of our affection",
+      "zh": "不断演变的温情语言",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "affection-1",
+          "en": "Affectional agency",
+          "zh": "温情表达的自主性",
+          "prompt": "How freely can you choose how to express affection? / 你能多自由地决定如何表达温情？"
+        },
+        {
+          "id": "affection-2",
+          "en": "Situational emotional availability",
+          "zh": "情境性的情感可及性",
+          "prompt": "How does capacity for closeness vary with energy and circumstances? / 亲近意愿如何随精力与情境变化？"
+        },
+        {
+          "id": "affection-3",
+          "en": "Noncontingent affection",
+          "zh": "不附带条件的温情",
+          "prompt": "Can warmth be offered without expecting a specific response? / 温情能否不附带特定回应的期待？"
+        },
+        {
+          "id": "affection-4",
+          "en": "Asymmetrical reciprocity",
+          "zh": "非对称互惠",
+          "prompt": "How can different ways of caring coexist? / 不同的关怀方式如何共存？"
+        },
+        {
+          "id": "affection-5",
+          "en": "Relational autonomy",
+          "zh": "关系中的自主性",
+          "prompt": "How can each person retain independent choices? / 如何保留各自独立的选择？"
+        },
+        {
+          "id": "affection-6",
+          "en": "Autonomy-supportive intimacy",
+          "zh": "支持自主的亲密",
+          "prompt": "What helps closeness feel freely chosen? / 什么让亲密感保持自愿？"
+        },
+        {
+          "id": "affection-7",
+          "en": "Affectional flexibility",
+          "zh": "温情表达的灵活性",
+          "prompt": "Which forms of warmth suit different moments? / 哪些温情表达适合不同的时刻？"
+        },
+        {
+          "id": "affection-8",
+          "en": "Dyadic synchrony",
+          "zh": "双人同步感",
+          "prompt": "When do you notice a shared rhythm, if at all? / 你什么时候感受到共同的节奏？"
+        },
+        {
+          "id": "affection-9",
+          "en": "Tolerance of emotional fluctuations",
+          "zh": "接纳情绪波动",
+          "prompt": "How can mood changes be understood without assuming a loss of care? / 如何理解情绪变化，而不直接推断关怀减少？"
+        },
+        {
+          "id": "affection-10",
+          "en": "Relational metacommunication",
+          "zh": "关系元沟通",
+          "prompt": "How can we talk about the way we communicate? / 如何讨论我们的沟通方式本身？"
+        },
+        {
+          "id": "affection-11",
+          "en": "Multimodal familiarity",
+          "zh": "多模态熟悉感",
+          "prompt": "How do words, voice and images shape familiarity? / 文字、声音和图像如何形成熟悉感？"
+        },
+        {
+          "id": "affection-12",
+          "en": "Mutual relational authorship",
+          "zh": "共同书写关系",
+          "prompt": "How can each person contribute on their own terms? / 如何让双方按自己的方式参与？"
+        },
+        {
+          "id": "affection-13",
+          "en": "Playful flirtation",
+          "zh": "俏皮的调情",
+          "prompt": "If present, what playful expressions feel comfortable? They do not establish romantic intent. / 如果存在，哪些俏皮表达让你舒服？这并不等于浪漫意图。"
+        },
+        {
+          "id": "affection-14",
+          "en": "Romantic-toned affection",
+          "zh": "带浪漫色彩的温情",
+          "prompt": "How do you experience affectionate language with romantic overtones, if at all? / 如果存在，你如何体验带浪漫色彩的温情表达？"
+        },
+        {
+          "id": "affection-15",
+          "en": "Romantic attraction",
+          "zh": "浪漫吸引",
+          "prompt": "Describe your own experience or leave it uncertain. Do not infer the other's attraction. / 可以描述自己的感受，也可以保留不确定，不推断对方的吸引。"
+        },
+        {
+          "id": "affection-16",
+          "en": "Romantic intention",
+          "zh": "浪漫意图",
+          "prompt": "Unexpressed intentions remain unknown. What intentions, if any, have you chosen to express? / 未表达的意图仍然未知。你是否自愿表达过某种意图？"
+        },
+        {
+          "id": "affection-17",
+          "en": "Visual intimacy",
+          "zh": "视觉亲密",
+          "prompt": "What visual sharing feels comfortable to you? / 哪些视觉分享让你觉得舒适？"
+        },
+        {
+          "id": "affection-18",
+          "en": "Emotional security",
+          "zh": "情感安定感",
+          "prompt": "What supports steadiness without demanding constant contact? / 什么能带来安定感，而不要求持续联系？"
+        }
+      ]
+    },
+    {
+      "id": "goodwill",
+      "en": "Goodwill as a foundation",
+      "zh": "作为基础的善意",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "goodwill-1",
+          "en": "Mutual benevolence",
+          "zh": "相互善意",
+          "prompt": "Wishing for the other's wellbeing freely. / 自愿希望对方过得好。"
+        },
+        {
+          "id": "goodwill-2",
+          "en": "Empathic concern",
+          "zh": "共情关怀",
+          "prompt": "Caring about the other's experience. / 关心对方的体验。"
+        },
+        {
+          "id": "goodwill-3",
+          "en": "Compassionate love",
+          "zh": "慈爱",
+          "prompt": "Warmth and care that respect another's needs. / 尊重对方需要的温情与关怀。"
+        },
+        {
+          "id": "goodwill-4",
+          "en": "Compersion",
+          "zh": "为他人快乐而快乐",
+          "prompt": "Joy at another's joy without claiming ownership. / 因对方的快乐而快乐，不带占有。"
+        },
+        {
+          "id": "goodwill-5",
+          "en": "Positive regard",
+          "zh": "积极看待对方",
+          "prompt": "Recognizing another person's dignity and qualities. / 认可对方的尊严与特质。"
+        },
+        {
+          "id": "goodwill-6",
+          "en": "Prosocial motivation",
+          "zh": "亲社会动机",
+          "prompt": "A freely chosen desire to contribute to another's welfare. / 自愿促进他人福祉的愿望。"
+        },
+        {
+          "id": "goodwill-7",
+          "en": "Communal responsiveness",
+          "zh": "共同体回应",
+          "prompt": "Responding to needs without keeping a ledger. / 回应需要而不计算得失。"
+        },
+        {
+          "id": "goodwill-8",
+          "en": "Autonomy support",
+          "zh": "自主支持",
+          "prompt": "Supporting the other's choices and independence. / 支持对方的选择与独立。"
+        },
+        {
+          "id": "goodwill-9",
+          "en": "Capitalization",
+          "zh": "积极事件分享",
+          "prompt": "Responding constructively to good news. / 积极回应对方的好消息。"
+        },
+        {
+          "id": "goodwill-10",
+          "en": "Mutual flourishing",
+          "zh": "共同蓬勃成长",
+          "prompt": "Making space for each person's growth and wellbeing. / 为各自的成长与幸福留出空间。"
+        },
+        {
+          "id": "goodwill-11",
+          "en": "Charitable interpretation",
+          "zh": "善意解读",
+          "prompt": "Allowing reasonable explanations while respecting evidence and boundaries. / 保留合理解释，同时尊重事实与边界。"
+        },
+        {
+          "id": "goodwill-12",
+          "en": "Generativity",
+          "zh": "创造与传承",
+          "prompt": "Contributing to something worthwhile beyond oneself. / 为超越个人的有意义事物作贡献。"
+        }
+      ]
+    },
+    {
+      "id": "goodwill-ex",
+      "en": "Ten goodwill reflections",
+      "zh": "十个善意反思",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "goodwill-ex-1",
+          "en": "Recognizing goodwill",
+          "zh": "识别善意",
+          "prompt": "When have you experienced goodwill? / 什么时候你感受到善意？"
+        },
+        {
+          "id": "goodwill-ex-2",
+          "en": "Offering goodwill",
+          "zh": "给予善意",
+          "prompt": "How do you naturally express goodwill? / 你如何自然地表达善意？"
+        },
+        {
+          "id": "goodwill-ex-3",
+          "en": "Receiving goodwill",
+          "zh": "接受善意",
+          "prompt": "Which kinds of goodwill feel comfortable to receive? / 哪些善意让你接受起来觉得舒服？"
+        },
+        {
+          "id": "goodwill-ex-4",
+          "en": "Joy in the other's joy",
+          "zh": "为对方的快乐而快乐",
+          "prompt": "What is it like to see the other happy? / 看见对方快乐时，你有什么感受？"
+        },
+        {
+          "id": "goodwill-ex-5",
+          "en": "Without a debt",
+          "zh": "不形成亏欠",
+          "prompt": "How can care remain free of obligation? / 如何让关怀不形成义务？"
+        },
+        {
+          "id": "goodwill-ex-6",
+          "en": "Goodwill during differences",
+          "zh": "分歧中的善意",
+          "prompt": "What helps goodwill survive differing viewpoints? / 观点不同时，什么能帮助保留善意？"
+        },
+        {
+          "id": "goodwill-ex-7",
+          "en": "Goodwill and boundaries",
+          "zh": "善意与边界",
+          "prompt": "How can care respect requests for space? / 关怀如何尊重对空间的需要？"
+        },
+        {
+          "id": "goodwill-ex-8",
+          "en": "Goodwill and independence",
+          "zh": "善意与独立",
+          "prompt": "How can we support each other's independent goals? / 如何支持彼此独立的目标？"
+        },
+        {
+          "id": "goodwill-ex-9",
+          "en": "Preserving goodwill",
+          "zh": "珍惜善意",
+          "prompt": "What practices help preserve goodwill over time? / 哪些做法有助于长期保留善意？"
+        },
+        {
+          "id": "goodwill-ex-10",
+          "en": "Contributing freely",
+          "zh": "自愿贡献",
+          "prompt": "What small contribution would you enjoy making, if any? / 如果愿意，你想做出什么小小的贡献？"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "en": "Additional connection dimensions",
+      "zh": "扩展联结维度",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "extended-1",
+          "en": "Emotional availability",
+          "zh": "情感可及性"
+        },
+        {
+          "id": "extended-2",
+          "en": "Affectional freedom",
+          "zh": "温情表达的自由"
+        },
+        {
+          "id": "extended-3",
+          "en": "Visual intimacy",
+          "zh": "视觉亲密"
+        },
+        {
+          "id": "extended-4",
+          "en": "Relational awareness",
+          "zh": "关系觉察"
+        },
+        {
+          "id": "extended-5",
+          "en": "Emotional security",
+          "zh": "情感安定感"
+        },
+        {
+          "id": "extended-6",
+          "en": "Playful flirtation",
+          "zh": "俏皮的调情"
+        },
+        {
+          "id": "extended-7",
+          "en": "Romantic-toned affection",
+          "zh": "带浪漫色彩的温情"
+        },
+        {
+          "id": "extended-8",
+          "en": "Romantic attraction (open question)",
+          "zh": "浪漫吸引（开放问题）"
+        },
+        {
+          "id": "extended-9",
+          "en": "Romantic intention (open question)",
+          "zh": "浪漫意图（开放问题）"
         }
       ]
     }
