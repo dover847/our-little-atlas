@@ -22,6 +22,7 @@ export default function ResetPasswordPage() {
           existing memories, and Mia&apos;s account will stay just as they are.
         </p>
         <PasswordResetForm />
+        <Link className="auth-back" href="/forgot-password">Request a new password reset email →</Link>
         <Link className="auth-back" href="/sign-in">
           Already know your password? Sign in →
         </Link>

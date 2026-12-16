@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/writing";
 import { normalizedEmail } from "@/lib/writing";
+import { atlasOrigin } from "@/lib/atlas-url";
 
 export async function activateAccount(
   _previous: ActionResult,
@@ -87,9 +88,7 @@ export async function requestFreshAccess(
   try {
     const email = normalizedEmail(form.get("email"));
     const client = await createClient();
-    const origin = process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://127.0.0.1:3100";
+    const origin = process.env.NODE_ENV==="production" ? atlasOrigin : "http://127.0.0.1:3100";
     const { error } = await client.auth.resetPasswordForEmail(email, {
       redirectTo: `${origin}/activate`,
     });

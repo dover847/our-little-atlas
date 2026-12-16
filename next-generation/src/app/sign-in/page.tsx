@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { SignInForm } from "./form";
+import { forgotPasswordUrl } from "@/lib/atlas-url";
 
 export default function SignIn() {
   return (
@@ -23,6 +24,7 @@ export default function SignIn() {
           your original atlas does not apply here.
         </p>
         <SignInForm />
+        <Link href={forgotPasswordUrl} className="auth-back">Forgot password? · 忘记密码？</Link>
         <p>
           This preview is invite-only. Your existing memories remain in the original atlas.
         </p>
