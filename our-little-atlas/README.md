@@ -42,3 +42,7 @@ The shared password grants both people access to everything. It is a private sha
 ## Simplified deployment
 
 See **START_HERE.md** for the shortest setup route. `render.yaml` provides a Render Blueprint with a persistent disk and automatic session secret.
+
+## The Cartography of Us
+
+The Cartography tab provides a bilingual connection map (14 dimensions plus goodwill), 104 psychological and relational concepts, nine A–I responses (no numerical scoring), 29 exercises including 20 optional sentence completions, independent name-attributed perspectives and three notebook views. It uses the existing authenticated API and persistent state file; previous data is preserved. The catalog is a reconstructed first edition, not a verbatim archival transcription. Notebook entries and responses are visible to both people with the shared password. Individual notebooks are separate by attribution only. No actual relationship responses are in the repository. Responses use per-person optimistic version checks to prevent silent overwrites; notebook pages are append-only. A persistent DATA_FILE is required for deployment.

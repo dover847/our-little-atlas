@@ -1,0 +1,1033 @@
+{
+  "edition": "2026-12-16",
+  "choices": [
+    [
+      "A",
+      "I clearly recognize this",
+      "我清楚地感受到这一点"
+    ],
+    [
+      "B",
+      "I feel this is developing",
+      "我感到它正在发展"
+    ],
+    [
+      "C",
+      "I recognize it in certain circumstances",
+      "我在某些情况下感受到它"
+    ],
+    [
+      "D",
+      "I experience this differently",
+      "我的体验有所不同"
+    ],
+    [
+      "E",
+      "I do not recognize this",
+      "我没有感受到这一点"
+    ],
+    [
+      "F",
+      "I am still discovering this",
+      "我仍在探索这一点"
+    ],
+    [
+      "G",
+      "I would enjoy developing this",
+      "我愿意探索和发展这一点"
+    ],
+    [
+      "H",
+      "I would like to discuss this together",
+      "我想一起讨论这一点"
+    ],
+    [
+      "I",
+      "I prefer not to assess this",
+      "我暂时不想评估这一点"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "dimensions",
+      "en": "Connection map",
+      "zh": "联结地图",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "d1",
+          "en": "Mutual recognition",
+          "zh": "相互认可"
+        },
+        {
+          "id": "d2",
+          "en": "Emotional connection",
+          "zh": "情感联结"
+        },
+        {
+          "id": "d3",
+          "en": "Emotional intimacy",
+          "zh": "情感亲密"
+        },
+        {
+          "id": "d4",
+          "en": "Intellectual connection",
+          "zh": "思想联结"
+        },
+        {
+          "id": "d5",
+          "en": "Trust",
+          "zh": "信任"
+        },
+        {
+          "id": "d6",
+          "en": "Psychological safety",
+          "zh": "心理安全"
+        },
+        {
+          "id": "d7",
+          "en": "Communication",
+          "zh": "沟通"
+        },
+        {
+          "id": "d8",
+          "en": "Mutual understanding",
+          "zh": "相互理解"
+        },
+        {
+          "id": "d9",
+          "en": "Affection",
+          "zh": "温情"
+        },
+        {
+          "id": "d10",
+          "en": "Reciprocity",
+          "zh": "相互回应"
+        },
+        {
+          "id": "d11",
+          "en": "Autonomy and freedom",
+          "zh": "自主与自由"
+        },
+        {
+          "id": "d12",
+          "en": "Playfulness and joy",
+          "zh": "玩乐与喜悦"
+        },
+        {
+          "id": "d13",
+          "en": "Continuity and reliability",
+          "zh": "持续性与可靠性"
+        },
+        {
+          "id": "d14",
+          "en": "Mutual growth",
+          "zh": "共同成长"
+        },
+        {
+          "id": "d15",
+          "en": "Goodwill",
+          "zh": "善意"
+        }
+      ]
+    },
+    {
+      "id": "psych1",
+      "en": "Emotional awareness and regulation",
+      "zh": "情绪觉察与调节",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p1-1",
+          "en": "Emotional intelligence",
+          "zh": "情绪智力"
+        },
+        {
+          "id": "p1-2",
+          "en": "Self-awareness",
+          "zh": "自我觉察"
+        },
+        {
+          "id": "p1-3",
+          "en": "Emotional literacy",
+          "zh": "情绪表达能力"
+        },
+        {
+          "id": "p1-4",
+          "en": "Emotional granularity",
+          "zh": "情绪细分能力"
+        },
+        {
+          "id": "p1-5",
+          "en": "Emotion regulation",
+          "zh": "情绪调节"
+        },
+        {
+          "id": "p1-6",
+          "en": "Co-regulation",
+          "zh": "共同调节"
+        },
+        {
+          "id": "p1-7",
+          "en": "Distress tolerance",
+          "zh": "痛苦耐受力"
+        },
+        {
+          "id": "p1-8",
+          "en": "Emotional flexibility",
+          "zh": "情绪灵活性"
+        },
+        {
+          "id": "p1-9",
+          "en": "Emotional attunement",
+          "zh": "情绪共鸣与协调"
+        },
+        {
+          "id": "p1-10",
+          "en": "Empathy",
+          "zh": "共情"
+        },
+        {
+          "id": "p1-11",
+          "en": "Self-compassion",
+          "zh": "自我关怀"
+        },
+        {
+          "id": "p1-12",
+          "en": "Emotional resilience",
+          "zh": "情绪韧性"
+        }
+      ]
+    },
+    {
+      "id": "psych2",
+      "en": "Intimacy and closeness",
+      "zh": "亲密与联结",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p2-1",
+          "en": "Emotional intimacy",
+          "zh": "情感亲密"
+        },
+        {
+          "id": "p2-2",
+          "en": "Intellectual intimacy",
+          "zh": "思想亲密"
+        },
+        {
+          "id": "p2-3",
+          "en": "Experiential intimacy",
+          "zh": "体验亲密"
+        },
+        {
+          "id": "p2-4",
+          "en": "Creative intimacy",
+          "zh": "创作亲密"
+        },
+        {
+          "id": "p2-5",
+          "en": "Spiritual intimacy",
+          "zh": "精神亲密"
+        },
+        {
+          "id": "p2-6",
+          "en": "Conversational intimacy",
+          "zh": "对话亲密"
+        },
+        {
+          "id": "p2-7",
+          "en": "Playful intimacy",
+          "zh": "玩乐亲密"
+        },
+        {
+          "id": "p2-8",
+          "en": "Affectionate intimacy",
+          "zh": "温情亲密"
+        },
+        {
+          "id": "p2-9",
+          "en": "Vulnerability",
+          "zh": "脆弱性的展露"
+        },
+        {
+          "id": "p2-10",
+          "en": "Self-disclosure",
+          "zh": "自我表露"
+        },
+        {
+          "id": "p2-11",
+          "en": "Mutual recognition",
+          "zh": "相互认可"
+        },
+        {
+          "id": "p2-12",
+          "en": "Felt understanding",
+          "zh": "被理解感"
+        }
+      ]
+    },
+    {
+      "id": "psych3",
+      "en": "Trust and psychological safety",
+      "zh": "信任与心理安全",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p3-1",
+          "en": "Interpersonal trust",
+          "zh": "人际信任"
+        },
+        {
+          "id": "p3-2",
+          "en": "Psychological safety",
+          "zh": "心理安全感"
+        },
+        {
+          "id": "p3-3",
+          "en": "Emotional safety",
+          "zh": "情感安全感"
+        },
+        {
+          "id": "p3-4",
+          "en": "Reliability",
+          "zh": "可靠性"
+        },
+        {
+          "id": "p3-5",
+          "en": "Consistency",
+          "zh": "一致性"
+        },
+        {
+          "id": "p3-6",
+          "en": "Predictability",
+          "zh": "可预期性"
+        },
+        {
+          "id": "p3-7",
+          "en": "Confidentiality",
+          "zh": "保密意识"
+        },
+        {
+          "id": "p3-8",
+          "en": "Authenticity",
+          "zh": "真实表达"
+        },
+        {
+          "id": "p3-9",
+          "en": "Acceptance",
+          "zh": "接纳"
+        },
+        {
+          "id": "p3-10",
+          "en": "Nonjudgment",
+          "zh": "不加评判"
+        },
+        {
+          "id": "p3-11",
+          "en": "Integrity",
+          "zh": "正直"
+        },
+        {
+          "id": "p3-12",
+          "en": "Secure base",
+          "zh": "安全基地"
+        }
+      ]
+    },
+    {
+      "id": "psych4",
+      "en": "Communication and understanding",
+      "zh": "沟通与理解",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p4-1",
+          "en": "Active listening",
+          "zh": "积极倾听"
+        },
+        {
+          "id": "p4-2",
+          "en": "Reflective listening",
+          "zh": "反映式倾听"
+        },
+        {
+          "id": "p4-3",
+          "en": "Validation",
+          "zh": "情感确认"
+        },
+        {
+          "id": "p4-4",
+          "en": "Perspective-taking",
+          "zh": "换位思考"
+        },
+        {
+          "id": "p4-5",
+          "en": "Mentalization",
+          "zh": "心智化"
+        },
+        {
+          "id": "p4-6",
+          "en": "Metacommunication",
+          "zh": "元沟通"
+        },
+        {
+          "id": "p4-7",
+          "en": "Assertiveness",
+          "zh": "坚定表达"
+        },
+        {
+          "id": "p4-8",
+          "en": "Direct clarification",
+          "zh": "直接澄清"
+        },
+        {
+          "id": "p4-9",
+          "en": "Interpretive humility",
+          "zh": "理解上的谦逊"
+        },
+        {
+          "id": "p4-10",
+          "en": "Nonverbal communication",
+          "zh": "非语言沟通"
+        },
+        {
+          "id": "p4-11",
+          "en": "Repair attempts",
+          "zh": "修复尝试"
+        },
+        {
+          "id": "p4-12",
+          "en": "Constructive disagreement",
+          "zh": "建设性分歧"
+        }
+      ]
+    },
+    {
+      "id": "psych5",
+      "en": "Autonomy and boundaries",
+      "zh": "自主与边界",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p5-1",
+          "en": "Autonomy",
+          "zh": "自主性"
+        },
+        {
+          "id": "p5-2",
+          "en": "Personal agency",
+          "zh": "个人能动性"
+        },
+        {
+          "id": "p5-3",
+          "en": "Differentiation of self",
+          "zh": "自我分化"
+        },
+        {
+          "id": "p5-4",
+          "en": "Boundary awareness",
+          "zh": "边界觉察"
+        },
+        {
+          "id": "p5-5",
+          "en": "Boundary respect",
+          "zh": "尊重边界"
+        },
+        {
+          "id": "p5-6",
+          "en": "Consent",
+          "zh": "同意"
+        },
+        {
+          "id": "p5-7",
+          "en": "Voluntary closeness",
+          "zh": "自愿亲近"
+        },
+        {
+          "id": "p5-8",
+          "en": "Independence",
+          "zh": "独立性"
+        },
+        {
+          "id": "p5-9",
+          "en": "Interdependence",
+          "zh": "相互依存"
+        },
+        {
+          "id": "p5-10",
+          "en": "Self-determination",
+          "zh": "自我决定"
+        },
+        {
+          "id": "p5-11",
+          "en": "Freedom to decline",
+          "zh": "拒绝的自由"
+        },
+        {
+          "id": "p5-12",
+          "en": "Tolerance of uncertainty",
+          "zh": "对不确定性的容忍"
+        }
+      ]
+    },
+    {
+      "id": "psych6",
+      "en": "Goodwill and reciprocity",
+      "zh": "善意与相互回应",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p6-1",
+          "en": "Goodwill",
+          "zh": "善意"
+        },
+        {
+          "id": "p6-2",
+          "en": "Benevolence",
+          "zh": "仁爱"
+        },
+        {
+          "id": "p6-3",
+          "en": "Compassion",
+          "zh": "慈悲与关怀"
+        },
+        {
+          "id": "p6-4",
+          "en": "Responsiveness",
+          "zh": "回应性"
+        },
+        {
+          "id": "p6-5",
+          "en": "Reciprocity",
+          "zh": "互惠"
+        },
+        {
+          "id": "p6-6",
+          "en": "Gratitude",
+          "zh": "感恩"
+        },
+        {
+          "id": "p6-7",
+          "en": "Appreciation",
+          "zh": "欣赏"
+        },
+        {
+          "id": "p6-8",
+          "en": "Generosity",
+          "zh": "慷慨"
+        },
+        {
+          "id": "p6-9",
+          "en": "Supportiveness",
+          "zh": "支持性"
+        },
+        {
+          "id": "p6-10",
+          "en": "Celebrating each other's joy",
+          "zh": "为彼此的快乐而快乐"
+        },
+        {
+          "id": "p6-11",
+          "en": "Positive regard",
+          "zh": "积极看待对方"
+        }
+      ]
+    },
+    {
+      "id": "psych7",
+      "en": "Attachment and relational dynamics",
+      "zh": "依恋与关系动态",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p7-1",
+          "en": "Attachment security",
+          "zh": "依恋安全感"
+        },
+        {
+          "id": "p7-2",
+          "en": "Attachment needs",
+          "zh": "依恋需求"
+        },
+        {
+          "id": "p7-3",
+          "en": "Proximity seeking",
+          "zh": "寻求亲近"
+        },
+        {
+          "id": "p7-4",
+          "en": "Comfort seeking",
+          "zh": "寻求安慰"
+        },
+        {
+          "id": "p7-5",
+          "en": "Separation tolerance",
+          "zh": "分离耐受"
+        },
+        {
+          "id": "p7-6",
+          "en": "Relational expectations",
+          "zh": "关系期待"
+        },
+        {
+          "id": "p7-7",
+          "en": "Reassurance seeking",
+          "zh": "寻求确认"
+        },
+        {
+          "id": "p7-8",
+          "en": "Emotional availability",
+          "zh": "情感可及性"
+        },
+        {
+          "id": "p7-9",
+          "en": "Relational pacing",
+          "zh": "关系节奏"
+        },
+        {
+          "id": "p7-10",
+          "en": "Repair and reconnection",
+          "zh": "修复与重新联结"
+        },
+        {
+          "id": "p7-11",
+          "en": "Mutual accommodation",
+          "zh": "相互调适"
+        }
+      ]
+    },
+    {
+      "id": "psych8",
+      "en": "Cognitive and developmental qualities",
+      "zh": "认知与成长特质",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p8-1",
+          "en": "Curiosity",
+          "zh": "好奇心"
+        },
+        {
+          "id": "p8-2",
+          "en": "Cognitive empathy",
+          "zh": "认知共情"
+        },
+        {
+          "id": "p8-3",
+          "en": "Cognitive flexibility",
+          "zh": "认知灵活性"
+        },
+        {
+          "id": "p8-4",
+          "en": "Metacognition",
+          "zh": "元认知"
+        },
+        {
+          "id": "p8-5",
+          "en": "Self-reflection",
+          "zh": "自我反思"
+        },
+        {
+          "id": "p8-6",
+          "en": "Co-learning",
+          "zh": "共同学习"
+        },
+        {
+          "id": "p8-7",
+          "en": "Growth orientation",
+          "zh": "成长导向"
+        },
+        {
+          "id": "p8-8",
+          "en": "Intellectual humility",
+          "zh": "认知谦逊"
+        },
+        {
+          "id": "p8-9",
+          "en": "Shared meaning-making",
+          "zh": "共同建构意义"
+        },
+        {
+          "id": "p8-10",
+          "en": "Constructive feedback",
+          "zh": "建设性反馈"
+        },
+        {
+          "id": "p8-11",
+          "en": "Mutual inspiration",
+          "zh": "相互启发"
+        }
+      ]
+    },
+    {
+      "id": "psych9",
+      "en": "Emergent relational qualities",
+      "zh": "自然涌现的关系品质",
+      "kind": "assessment",
+      "items": [
+        {
+          "id": "p9-1",
+          "en": "Companionship",
+          "zh": "陪伴"
+        },
+        {
+          "id": "p9-2",
+          "en": "Relational vitality",
+          "zh": "关系活力"
+        },
+        {
+          "id": "p9-3",
+          "en": "Shared humor",
+          "zh": "共同幽默"
+        },
+        {
+          "id": "p9-4",
+          "en": "Synchrony",
+          "zh": "同步感"
+        },
+        {
+          "id": "p9-5",
+          "en": "Shared rituals",
+          "zh": "共同仪式"
+        },
+        {
+          "id": "p9-6",
+          "en": "Belonging",
+          "zh": "归属感"
+        },
+        {
+          "id": "p9-7",
+          "en": "Continuity",
+          "zh": "连续性"
+        },
+        {
+          "id": "p9-8",
+          "en": "Mutual influence",
+          "zh": "相互影响"
+        },
+        {
+          "id": "p9-9",
+          "en": "Relational resilience",
+          "zh": "关系韧性"
+        },
+        {
+          "id": "p9-10",
+          "en": "Shared creativity",
+          "zh": "共同创造力"
+        },
+        {
+          "id": "p9-11",
+          "en": "Open-ended possibility",
+          "zh": "开放的可能性"
+        }
+      ]
+    },
+    {
+      "id": "ex1",
+      "en": "Individual and shared experiences",
+      "zh": "个人与共同体验",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "e1",
+          "en": "A moment I remember",
+          "zh": "我记得的一个时刻",
+          "prompt": "Recall one moment that felt meaningful to you. What made it meaningful? / 回想一个对你有意义的时刻。它为何重要？"
+        },
+        {
+          "id": "e2",
+          "en": "What feels easy",
+          "zh": "什么让人感到轻松",
+          "prompt": "When does our communication feel effortless? / 我们什么时候交流最自然？"
+        },
+        {
+          "id": "e3",
+          "en": "What I appreciate",
+          "zh": "我所欣赏的",
+          "prompt": "Name something you appreciate, with a concrete example. / 写下一件你欣赏的事，并举一个例子。"
+        },
+        {
+          "id": "e4",
+          "en": "My own experience",
+          "zh": "我自己的体验",
+          "prompt": "Describe your experience without guessing the other person's feelings. / 描述自己的体验，不推测对方的感受。"
+        },
+        {
+          "id": "e5",
+          "en": "A moment of surprise",
+          "zh": "一个惊喜的时刻",
+          "prompt": "What have you discovered that surprised you? / 你有什么意想不到的发现？"
+        },
+        {
+          "id": "e6",
+          "en": "Comfort and space",
+          "zh": "舒适与空间",
+          "prompt": "What helps you feel comfortable, and when do you need space? / 什么让你感到舒适？什么时候需要空间？"
+        },
+        {
+          "id": "e7",
+          "en": "A small shared ritual",
+          "zh": "一个小小的共同习惯",
+          "prompt": "Which everyday ritual brings you joy, if any? / 哪个日常习惯给你带来快乐？"
+        },
+        {
+          "id": "e8",
+          "en": "How I show care",
+          "zh": "我表达关心的方式",
+          "prompt": "Describe how you naturally express care and how you like to receive it. / 描述你自然表达和接受关心的方式。"
+        },
+        {
+          "id": "e9",
+          "en": "Our differences",
+          "zh": "我们的差异",
+          "prompt": "Name a difference you can appreciate or want to understand better. / 写下一个你欣赏或想进一步理解的差异。"
+        },
+        {
+          "id": "e10",
+          "en": "A good memory",
+          "zh": "一段美好的回忆",
+          "prompt": "Record a shared memory in your own words. / 用自己的话记录一段共同回忆。"
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "en": "Deeper psychological dynamics",
+      "zh": "深层心理动态",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "e11",
+          "en": "Observation and interpretation",
+          "zh": "观察与解读",
+          "prompt": "Describe an observation, your interpretation and what remains unknown. / 写下观察、解读以及仍未知的部分。"
+        },
+        {
+          "id": "e12",
+          "en": "Emotional safety",
+          "zh": "情感安全",
+          "prompt": "What conditions allow you to speak freely? What would help? / 什么条件让你自由表达？什么会有帮助？"
+        },
+        {
+          "id": "e13",
+          "en": "Communication rhythms",
+          "zh": "沟通节奏",
+          "prompt": "What rhythm feels sustainable when you are busy or tired? / 忙碌或疲惫时，怎样的沟通节奏适合你？"
+        },
+        {
+          "id": "e14",
+          "en": "Freedom to say no",
+          "zh": "说不的自由",
+          "prompt": "How can either person decline or change their mind comfortably? / 怎样让彼此可以自在地拒绝或改变想法？"
+        },
+        {
+          "id": "e15",
+          "en": "What is understood",
+          "zh": "被理解的部分",
+          "prompt": "When have you felt understood? What is still hard to communicate? / 什么时候你感到被理解？什么仍难以表达？"
+        },
+        {
+          "id": "e16",
+          "en": "Repair after misunderstanding",
+          "zh": "误解后的修复",
+          "prompt": "What helps you reconnect after a misunderstanding? / 误解之后，什么能帮助你们重新联结？"
+        },
+        {
+          "id": "e17",
+          "en": "Emotional regulation",
+          "zh": "情绪调节",
+          "prompt": "What helps you regulate your own feelings? What support is welcome? / 什么帮助你调节情绪？你欢迎怎样的支持？"
+        },
+        {
+          "id": "e18",
+          "en": "Expectations and assumptions",
+          "zh": "期待与假设",
+          "prompt": "Which expectations are explicit, and which have you assumed? / 哪些期待已明确表达，哪些只是自己的假设？"
+        },
+        {
+          "id": "e19",
+          "en": "Different expressions of affection",
+          "zh": "不同的温情表达",
+          "prompt": "Which expressions feel natural or welcome, and which need clarification? / 哪些表达自然或受欢迎？哪些需要澄清？"
+        },
+        {
+          "id": "e20",
+          "en": "Goodwill in practice",
+          "zh": "善意的实践",
+          "prompt": "Recall goodwill you experienced or offered, without creating a debt or obligation. / 回想你感受或表达过的善意，不将其变成亏欠或义务。"
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "en": "Emergent qualities",
+      "zh": "自然涌现的品质",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "e21",
+          "en": "What has emerged",
+          "zh": "自然出现的变化",
+          "prompt": "What has emerged naturally over time? / 随着时间推移，什么自然地出现了？"
+        },
+        {
+          "id": "e22",
+          "en": "Shared curiosity",
+          "zh": "共同的好奇心",
+          "prompt": "What would you enjoy discovering together? / 你希望一起探索什么？"
+        },
+        {
+          "id": "e23",
+          "en": "The joy of familiarity",
+          "zh": "熟悉带来的快乐",
+          "prompt": "How does familiarity change curiosity, comfort or joy for you? / 熟悉如何改变你的好奇、舒适或快乐？"
+        },
+        {
+          "id": "e24",
+          "en": "Independent growth",
+          "zh": "独立成长",
+          "prompt": "How has your own growth been affected, if at all? / 这段联结是否影响了你自身的成长？"
+        },
+        {
+          "id": "e25",
+          "en": "The things we create",
+          "zh": "我们共同创造的事物",
+          "prompt": "What have we created that you value? / 我们共同创造了什么令你珍视的事物？"
+        },
+        {
+          "id": "e26",
+          "en": "What remains undefined",
+          "zh": "尚未定义的部分",
+          "prompt": "What are you comfortable leaving open? / 哪些部分你愿意保持开放、不急于定义？"
+        },
+        {
+          "id": "e27",
+          "en": "A sustainable connection",
+          "zh": "可持续的联结",
+          "prompt": "What helps a connection remain enjoyable and freely chosen over time? / 什么能让联结长期保持愉悦与自愿？"
+        },
+        {
+          "id": "e28",
+          "en": "A small next experiment",
+          "zh": "下一次小小的探索",
+          "prompt": "Suggest an optional activity or conversation. Either person may decline. / 提出一个可选的小活动或话题，任何一方都可以拒绝。"
+        }
+      ]
+    },
+    {
+      "id": "ex4",
+      "en": "Two perspectives, one shared history",
+      "zh": "两种视角，一段共同历史",
+      "kind": "exercise",
+      "items": [
+        {
+          "id": "e29",
+          "en": "Two Perspectives, One Shared History",
+          "zh": "两种视角，一段共同历史",
+          "prompt": "Complete any of the twenty sentences below, in your own time. / 按自己的节奏完成以下任意句子。"
+        },
+        {
+          "id": "e29-1",
+          "en": "When we first met, I…",
+          "zh": "初识时，我……"
+        },
+        {
+          "id": "e29-2",
+          "en": "One thing I noticed was…",
+          "zh": "我注意到的一件事是……"
+        },
+        {
+          "id": "e29-3",
+          "en": "I felt curious when…",
+          "zh": "我感到好奇的时候是……"
+        },
+        {
+          "id": "e29-4",
+          "en": "I began to feel comfortable when…",
+          "zh": "我开始感到自在是在……"
+        },
+        {
+          "id": "e29-5",
+          "en": "A moment I remember is…",
+          "zh": "我记得的一个时刻是……"
+        },
+        {
+          "id": "e29-6",
+          "en": "Something I appreciate is…",
+          "zh": "我欣赏的一件事是……"
+        },
+        {
+          "id": "e29-7",
+          "en": "I feel understood when…",
+          "zh": "当……时我感到被理解"
+        },
+        {
+          "id": "e29-8",
+          "en": "I express care by…",
+          "zh": "我通过……表达关心"
+        },
+        {
+          "id": "e29-9",
+          "en": "I receive care comfortably when…",
+          "zh": "当……时我自在地接受关心"
+        },
+        {
+          "id": "e29-10",
+          "en": "I enjoy our conversations about…",
+          "zh": "我喜欢我们聊……"
+        },
+        {
+          "id": "e29-11",
+          "en": "A difference I appreciate is…",
+          "zh": "我欣赏的一个差异是……"
+        },
+        {
+          "id": "e29-12",
+          "en": "One thing I learned about myself is…",
+          "zh": "我对自己的一项新认识是……"
+        },
+        {
+          "id": "e29-13",
+          "en": "One thing I am still learning is…",
+          "zh": "我仍在学习的是……"
+        },
+        {
+          "id": "e29-14",
+          "en": "When I need space, I…",
+          "zh": "当我需要空间时，我……"
+        },
+        {
+          "id": "e29-15",
+          "en": "Goodwill means to me…",
+          "zh": "善意对我而言意味着……"
+        },
+        {
+          "id": "e29-16",
+          "en": "A misunderstanding taught me…",
+          "zh": "一次误解让我学到……"
+        },
+        {
+          "id": "e29-17",
+          "en": "Something I want to preserve is…",
+          "zh": "我想珍惜的是……"
+        },
+        {
+          "id": "e29-18",
+          "en": "Something I would like to explore is…",
+          "zh": "我想探索的是……"
+        },
+        {
+          "id": "e29-19",
+          "en": "Something I prefer to leave open is…",
+          "zh": "我愿意保持开放的是……"
+        },
+        {
+          "id": "e29-20",
+          "en": "In my own words, our connection is…",
+          "zh": "用我自己的话说，我们的联结是……"
+        }
+      ]
+    }
+  ]
+}

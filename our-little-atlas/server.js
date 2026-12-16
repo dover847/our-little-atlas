@@ -2,8 +2,10 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const PORT=process.env.PORT||3000, PASSWORD=process.env.ATLAS_PASSWORD, SECRET=process.env.ATLAS_SECRET||PASSWORD;
 if(!PASSWORD||PASSWORD.length<12){console.error('Set ATLAS_PASSWORD to a private password of at least 12 characters.');process.exit(1)}
+const cartographyCatalog=require('./cartography.json');
+const cartographyItems=new Map(cartographyCatalog.groups.flatMap(g=>g.items.map(item=>[item.id,g.kind])));
 const activities=require('./activities.json'), DATA=process.env.DATA_FILE||path.join(__dirname,'atlas-data.json');
-let state={revision:0,selected:null,spins:[],notes:{},favorites:[],ideas:[],journal:[],customActivities:[],weather:{},capsules:[],mirrors:[],clarity:[],assumptions:[]};
+let state={revision:0,selected:null,spins:[],notes:{},favorites:[],ideas:[],journal:[],customActivities:[],weather:{},capsules:[],mirrors:[],clarity:[],assumptions:[],cartography:{answers:{},notes:[]}};
 try{state={...state,...JSON.parse(fs.readFileSync(DATA,'utf8'))}}catch{}
 const visibleCapsules=()=>Array.isArray(state.capsules)?state.capsules.map(x=>{const opened=Date.now()>=Date.parse(x.openAt);return opened?x:{id:x.id,who:x.who,recipient:x.recipient,mode:x.mode,openAt:x.openAt,at:x.at,sealed:true}}):[];
 const allActivities=()=>[...activities,...(Array.isArray(state.customActivities)?state.customActivities:[])];
@@ -35,8 +37,28 @@ http.createServer(async(req,res)=>{
  if(u.pathname.startsWith('/api/')){
  if(!authorized(req))return send(res,401,{error:'Please unlock the atlas'});
  if(req.method==='GET'&&u.pathname==='/api/state')return send(res,200,{...state,capsules:visibleCapsules(),activities:allActivities()});
+ if(req.method==='GET'&&u.pathname==='/api/cartography-catalog')return send(res,200,cartographyCatalog);
  if(req.method!=='POST')return send(res,405,{error:'Method not allowed'});
  const b=await body(req),who=['Danny','Mia'].includes(b.who)?b.who:'Danny';
+ if(u.pathname==='/api/cartography-answer'){
+  if(!['Danny','Mia'].includes(b.who))return send(res,400,{error:'Select your name'});
+  const kind=cartographyItems.get(b.item),choice=clean(b.choice,1),reflection=clean(b.reflection,10000);
+  if(!kind||typeof b.item!=='string'||(choice&&(!/^[A-I]$/.test(choice)||kind!=='assessment')))return send(res,400,{error:'Invalid cartography response'});
+  const existing=state.cartography?.answers?.[b.item]?.[who];
+  if((existing?.version||null)!==(b.version||null))return send(res,409,{error:'This response changed on another device. Copy your draft before reloading the latest response.'});
+  mutate(()=>{state.cartography??={answers:{},notes:[]};state.cartography.answers??={};state.cartography.answers[b.item]??={};
+   if(!choice&&!reflection.trim())delete state.cartography.answers[b.item][who];
+   else state.cartography.answers[b.item][who]={choice,reflection,at:new Date().toISOString(),version:crypto.randomUUID()};
+  });return send(res,200,{ok:true});
+ }
+ if(u.pathname==='/api/cartography-note'){
+  if(!['Danny','Mia'].includes(b.who))return send(res,400,{error:'Select your name'});
+  const scope=b.scope==='shared'?'shared':'individual',title=clean(b.title,160).trim(),note=clean(b.text,15000);
+  if(!note.trim())return send(res,400,{error:'Write something first'});
+  if((state.cartography?.notes||[]).length>=5000)return send(res,400,{error:'Notebook limit reached'});
+  mutate(()=>{state.cartography??={answers:{},notes:[]};state.cartography.notes??=[];state.cartography.notes.unshift({id:crypto.randomUUID(),scope,who,title,text:note,at:new Date().toISOString()})});
+  return send(res,200,{ok:true});
+ }
  if(u.pathname==='/api/spin'){const ids=Array.isArray(b.ids)?b.ids.map(Number).filter(x=>allActivities().some(a=>a.id===x)):allActivities().map(a=>a.id);if(!ids.length)return send(res,400,{error:'No activities selected'});const id=ids[crypto.randomInt(ids.length)];mutate(()=>{state.selected=id;state.spins.unshift({id,who,at:new Date().toISOString()});state.spins=state.spins.slice(0,100)});return send(res,200,{selected:id,revision:state.revision})}
  if(u.pathname==='/api/note'){const id=Number(b.id);if(!allActivities().some(a=>a.id===id))return send(res,400,{error:'Invalid activity'});mutate(()=>{state.notes[id]??={};state.notes[id][who]=clean(b.text,10000)});return send(res,200,{ok:true})}
  if(u.pathname==='/api/favorite'){const id=Number(b.id);if(!allActivities().some(a=>a.id===id))return send(res,400,{error:'Invalid activity'});mutate(()=>{state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id]});return send(res,200,{ok:true})}
@@ -120,7 +142,7 @@ http.createServer(async(req,res)=>{
  return send(res,404,{error:'Not found'});
  }
  const p=u.pathname==='/'?'/index.html':u.pathname;
- if(!['/index.html','/style.css','/app.js'].includes(p)){res.writeHead(404);return res.end('Not found')}
+ if(!['/index.html','/style.css','/app.js','/cartography.js'].includes(p)){res.writeHead(404);return res.end('Not found')}
  const file=path.join(__dirname,'public',p);res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"});fs.createReadStream(file).pipe(res);
  }catch(e){console.error(e);if(!res.headersSent)send(res,500,{error:'Something went wrong'})}
 }).listen(PORT,()=>console.log(`Our Little Atlas running on port ${PORT}`));
