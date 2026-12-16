@@ -1,6 +1,8 @@
 import "server-only";
 import { randomInt, randomUUID } from "node:crypto";
 import originalActivities from "@/data/legacy-activities.json";
+import cartography from "@/data/cartography.json";
+const cartographyItems=new Map(cartography.groups.flatMap(g=>g.items.map(item=>[item.id,g.kind] as const)));
 
 export type AtlasPerson = "Danny" | "Mia";
 export type LegacyArchive = Record<string, any>;
@@ -8,7 +10,7 @@ export type LegacyArchive = Record<string, any>;
 export const blankLegacy: LegacyArchive = {
   revision: 0, selected: null, spins: [], notes: {}, favorites: [],
   ideas: [], journal: [], customActivities: [], weather: {}, capsules: [],
-  mirrors: [], clarity: [], assumptions: [],
+  mirrors: [], clarity: [], assumptions: [], cartography:{answers:{},notes:[]},
 };
 const max = (value: unknown, n = 3000) => String(value ?? "").slice(0,n);
 const nonempty = (value: unknown,n = 3000) => max(value,n).trim();
@@ -64,6 +66,29 @@ export function updateLegacy(
   let result: Record<string,unknown> = {ok:true};
   let category="shared update";
   switch(action) {
+    case "cartography-answer": {
+      const id=typeof body.item==="string"?body.item:"";
+      const kind=cartographyItems.get(id),choice=typeof body.choice==="string"?body.choice:"";
+      const reflection=typeof body.reflection==="string"?max(body.reflection,10000):"";
+      if(!kind||(choice&&(!/^[A-I]$/.test(choice)||kind!=="assessment")))fail("Invalid Cartography response");
+      state.cartography ||= {answers:{},notes:[]};
+      state.cartography.answers ||= {};
+      const answers=state.cartography.answers[id] ||= {};
+      if((answers[who]?.version||null)!==(body.version||null))fail("Your saved response changed on another device. Copy your draft and reload before saving.");
+      if(!choice&&!reflection.trim())delete answers[who];
+      else answers[who]={choice,reflection,at:iso(),version:randomUUID()};
+      category="shared update";break;
+    }
+    case "cartography-note": {
+      const scope=body.scope==="shared"?"shared":"individual";
+      const text=typeof body.text==="string"?max(body.text,15000):"";
+      if(!text.trim())fail("Write something first");
+      state.cartography ||= {answers:{},notes:[]};
+      const notes=list(state.cartography,"notes");
+      if(notes.length>=5000)fail("Notebook limit reached");
+      notes.unshift(newEntry({scope,title:nonempty(body.title,160),text}));
+      category="shared update";break;
+    }
     case "spin": {
       const valid = Array.isArray(body.ids)
         ? body.ids.map(Number).filter(n=>activities.some(a=>a.id===n))

@@ -487,6 +487,7 @@ export function ModernAtlas({spaceId,initialTab,initialActivity}:{
   </header>
   <div className="atlas-modern-hero"><div className="atlas-modern-overline"><Sparkles size={14}/> A PLACE FOR OUR WORLDS</div><h1>{current.name}<span> ♡</span></h1><p>{current.hint} · From Jerusalem to Shenzhen, and everywhere our minds go.</p></div>
   <nav className="atlas-modern-tabs" aria-label="All Atlas features">
+   <Link href="/atlas/cartography"><Heart size={17}/>The Cartography of Us</Link>
    {sections.map(({id,name,icon:Icon})=><Link key={id} className={id===tab?"selected":""} href={"/atlas?tab="+id}>
     <Icon size={17}/>{name}</Link>)}
   </nav>

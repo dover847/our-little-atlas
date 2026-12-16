@@ -23,7 +23,7 @@ function createPrivateArchiveReader() {
 
 const actionNames = new Set([
   "spin","note","favorite","topic","idea","journal","journal-comment","assumption","clarity",
-  "clarity-reply","mirror","mirror-answer","capsule","weather",
+  "clarity-reply","mirror","mirror-answer","capsule","weather","cartography-answer","cartography-note",
 ]);
 
 async function context() {

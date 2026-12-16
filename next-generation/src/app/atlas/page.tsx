@@ -8,6 +8,7 @@ export default async function AtlasSectionsPage({
  searchParams,
 }:{searchParams:Promise<{tab?:string;activity?:string}>}){
  const opts=await searchParams;
+ if(opts.tab==="cartography")redirect("/atlas/cartography");
  const client=await createClient();
  const {data:{user}}=await client.auth.getUser();
  if(!user)redirect("/sign-in");
