@@ -53,10 +53,10 @@ export function EntranceAtmosphere(){
    const rows=Math.min(30,Math.ceil(height/pitch)+1);
    for(let row=0;row<rows;row++){
     const size=base+(row%3-1)*5;ctx.font=font(size);
-    const phrase=streams[row%streams.length];
+    const phrase=Array.from(streams[row%streams.length]);
     let x=-size*(1+row%4),i=0;
     while(x<width+size&&glyphs.length<1000){
-     const ch=Array.from(phrase)[i%Array.from(phrase).length],advance=Math.max(size*.19,ctx.measureText(ch).width)+size*.012;
+     const ch=phrase[i%phrase.length],advance=Math.max(size*.19,ctx.measureText(ch).width)+size*.012;
      if(ch!==" ")glyphs.push({text:ch,x:x+advance/2,y:47+row*pitch,size,ink:inks[row%inks.length],phase:row*.68,alpha:row%3===0?.60:.43,dissolve:0,particles:[],px:x+advance/2,py:47+row*pitch,angle:0,stretch:1});
      x+=advance;i++;
     }
