@@ -51,7 +51,7 @@ export default function ParticleLab(){
    if(!disturbed&&motion>2)solidGoal=0;
    solid+=(solidGoal-solid)*Math.min(.14*dt,1);
    if(!disturbed&&motion<=2&&solid>.995){solid=1;for(const p of points){p.x=p.homeX;p.y=p.homeY;p.vx=0;p.vy=0}draw();return}
-   draw();wake();
+   draw();frame=requestAnimationFrame(tick);
   }
   function burst(x=w/2,y=h*.47){
    if(reduced)return;solid=0;activeUntil=performance.now()+560;
@@ -60,7 +60,7 @@ export default function ParticleLab(){
   function location(e:PointerEvent){const rect=canvas!.getBoundingClientRect();return {x:e.clientX-rect.left,y:e.clientY-rect.top}}
   function down(e:PointerEvent){if(reduced)return;pointer=location(e);canvas!.setPointerCapture(e.pointerId);burst(pointer.x,pointer.y)}
   function move(e:PointerEvent){if(reduced)return;if(e.pointerType==="mouse"||e.buttons||e.pressure>0){pointer=location(e);activeUntil=performance.now()+260;wake()}}
-  function release(){pointer=null;activeUntil=performance.now()+300;wake()}
+  function release(){if(reduced)return;pointer=null;activeUntil=performance.now()+300;wake()}
   function reset(){pointer=null;activeUntil=0;if(frame)cancelAnimationFrame(frame);frame=0;for(const p of points){p.x=p.homeX;p.y=p.homeY;p.vx=0;p.vy=0}solid=1;draw()}
   controls.current={burst:()=>burst(),reset};
   const observer=new ResizeObserver(rebuild);observer.observe(canvas);rebuild();
