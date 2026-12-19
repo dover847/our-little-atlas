@@ -21,3 +21,18 @@
 .entry-motion-toggle{position:absolute;z-index:2;bottom:max(10px,env(safe-area-inset-bottom));right:15px;min-height:34px;padding:6px 10px;color:#d5d9cc;background:#13262bd9;border:1px solid #d7c18a44;border-radius:20px;font-size:10px}
 @media(max-width:480px){.auth-page.atlas-entrance,html[data-atlas-device-theme] .auth-page.atlas-entrance{padding:92px 20px 100px}.auth-page.atlas-entrance .auth-card{padding:24px 22px}.entry-floating-word{letter-spacing:-.045em}.entry-motion-toggle{bottom:10px}.auth-page.atlas-entrance .auth-card h1{font-size:37px}}
 @media(prefers-reduced-motion:reduce){.entry-atmosphere *{animation:none!important;transition:none!important}.entry-floating-word,.entry-light{will-change:auto}}
+
+/* The letters live on a touchable layer beneath the sign-in form. */
+.entry-atmosphere{z-index:0;pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.entry-atmosphere>*{pointer-events:none}
+.entry-floating-word{display:flex;align-items:baseline;letter-spacing:-.035em}
+.entry-glyph,.entry-glyph-shard,.entry-glyph-wave{display:inline-block}
+.entry-glyph-shard{transform:translate3d(var(--scatter-x,0px),var(--scatter-y,0px),0) rotate(var(--scatter-angle,0deg));filter:brightness(var(--scatter-light,1));transition:transform .65s cubic-bezier(.2,.72,.25,1),filter .6s;transform-origin:50% 65%}
+.entry-glyph-wave{transform-origin:50% 65%}
+.entry-in-motion .entry-glyph-wave{animation:entry-letter-wave var(--wave-duration,4s) ease-in-out var(--wave-delay,0s) infinite}
+@keyframes entry-letter-wave{0%,100%{transform:translateY(calc(var(--wave-height,16px)*-1)) rotate(-8deg)}25%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(var(--wave-height,16px)) rotate(8deg)}75%{transform:translateY(0) rotate(0deg)}}
+.entry-touch-ripple{position:absolute;width:34px;height:34px;border:1px solid #efdbafbd;border-radius:50%;box-shadow:0 0 15px #e8d3a64d,inset 0 0 10px #b4d2ce38;animation:entry-touch-spread 1.05s cubic-bezier(.13,.65,.31,1) both}
+@keyframes entry-touch-spread{0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}100%{transform:translate(-50%,-50%) scale(8.5);opacity:0}}
+.entry-touch-hint{position:absolute;z-index:1;top:max(11px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;color:#d7d0be;font-size:10px;letter-spacing:.13em;pointer-events:none;text-shadow:0 1px 7px #0d1b23}
+@media(max-width:480px){.auth-page.atlas-entrance,html[data-atlas-device-theme] .auth-page.atlas-entrance{padding-top:116px;padding-bottom:138px}.entry-touch-hint{top:13px}.entry-floating-word{font-style:italic}}
+@media(prefers-reduced-motion:reduce){.entry-glyph-wave,.entry-touch-ripple{animation:none!important}.entry-glyph-shard{transition:none!important}}
