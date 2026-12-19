@@ -1,0 +1,58 @@
+
+/* The independent whole-app palette is layered over the shared atmosphere.
+   No photos, data, status indicators or wheel geometry are modified. */
+.atlas-device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.atlas-device-choice{position:relative;display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;border:1px solid var(--at-line,#e5dce1);border-radius:14px;padding:10px;background:var(--at-card,#fff);color:var(--at-ink,#594b56);min-width:0;min-height:132px}
+.atlas-device-choice[aria-pressed=true]{border-color:var(--at-accent,#a1654e);box-shadow:0 0 0 1px var(--at-accent,#a1654e)}
+.atlas-device-swatch{height:37px;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:7px;width:100%;border:1px solid #8883}
+.atlas-device-swatch i{display:block;width:23px;height:23px;border-radius:6px;border:1px solid #8884}
+.atlas-device-choice strong{font-size:13px}
+.atlas-device-choice small,.atlas-device-help{font-size:11px;line-height:1.5;color:var(--at-muted,#786875)}
+.atlas-device-help{margin-top:12px}
+.atlas-device-selected{font-size:10px;font-weight:700;color:var(--at-accent,#a1654e)}
+@media(max-width:340px){.atlas-device-grid{grid-template-columns:1fr}}
+html[data-atlas-device-theme=honey]{--at-top:#f3dfb9;--at-bottom:#e6c58e;--at-card:#fff1d6;--at-soft:#e9c990;--at-ink:#422b20;--at-muted:#72513b;--at-accent:#945117;--at-on:#fff8ec;--at-line:#c59d65;--at-sky:#72502e;--at-glow:#d18c43;color-scheme:light}
+html[data-atlas-device-theme=terracotta]{--at-top:#f5d0b8;--at-bottom:#dda18c;--at-card:#fbe2d0;--at-soft:#e9b29c;--at-ink:#482823;--at-muted:#784c44;--at-accent:#943d30;--at-on:#fff7ef;--at-line:#c58e7c;--at-sky:#703b37;--at-glow:#cf855d;color-scheme:light}
+html[data-atlas-device-theme=rosewood]{--at-top:#efd0d1;--at-bottom:#d5a2ad;--at-card:#fae6e1;--at-soft:#e2b8bf;--at-ink:#462a39;--at-muted:#754c5c;--at-accent:#8a4058;--at-on:#fff8f3;--at-line:#bd8e9d;--at-sky:#5a344e;--at-glow:#b97892;color-scheme:light}
+html[data-atlas-device-theme=ember]{--at-top:#2a1e1a;--at-bottom:#1b1413;--at-card:#392925;--at-soft:#51382e;--at-ink:#f7e4d1;--at-muted:#d4b8a4;--at-accent:#e9ad74;--at-on:#2a1c14;--at-line:#765343;--at-sky:#211817;--at-glow:#8c4b32;color-scheme:dark}
+html[data-atlas-device-theme=midnight]{--at-top:#21342c;--at-bottom:#14231e;--at-card:#304039;--at-soft:#3e5147;--at-ink:#f2ecd9;--at-muted:#b9c9b7;--at-accent:#e1c08a;--at-on:#243029;--at-line:#627969;--at-sky:#172823;--at-glow:#476456;color-scheme:dark}
+html[data-atlas-device-theme] {--ink:var(--at-ink);--muted:var(--at-muted);--paper:var(--at-card);--sidebar:var(--at-top);--line:var(--at-line);--sage:var(--at-soft);--clay:var(--at-soft);--cream:var(--at-card);background:var(--at-bottom)}
+html[data-atlas-device-theme] body{background:var(--at-bottom);color:var(--at-ink)}
+html[data-atlas-device-theme] :is(.ala-shell,.atlas-modern-app,.atlas-appearance-app,.atlas-wheel-app,.atlas-app,.atlas-writing-page){
+ --atlas-accent:var(--at-accent)!important;--ala-paper:var(--at-card);--ala-ink:var(--at-ink);--ala-muted:var(--at-muted);--ala-border:var(--at-line);--ala-theme-top:var(--at-top);--ala-theme-bottom:var(--at-bottom);
+ --am-top:var(--at-top);--am-bottom:var(--at-bottom);--am-card:var(--at-card);--am-soft:var(--at-soft);--am-ink:var(--at-ink);--am-muted:var(--at-muted);
+ --as-paper:var(--at-card);--as-canvas:var(--at-top);--as-tint:var(--at-soft);--as-ink:var(--at-ink);--as-secondary:var(--at-muted);
+ --wheel-deep:var(--at-sky);--wheel-sunset:var(--at-glow);--wheel-day:var(--at-top);--wheel-card:var(--at-card);--wheel-ink:var(--at-ink);
+ --ink:var(--at-ink);--muted:var(--at-muted);--paper:var(--at-card);--line:var(--at-line);--sage:var(--at-soft);--clay:var(--at-soft);--cream:var(--at-card);
+ color:var(--at-ink);background:linear-gradient(160deg,var(--at-top),var(--at-bottom))!important;border-color:var(--at-line)
+}
+html[data-atlas-device-theme] :is(.ala-shell,.atlas-modern-app,.atlas-appearance-app)::before{background-image:linear-gradient(180deg,color-mix(in srgb,var(--at-top) 86%,transparent),color-mix(in srgb,var(--at-bottom) 90%,transparent)),var(--atlas-photo);opacity:1}
+html[data-atlas-device-theme] :is(.ala-menu,.ala-bell,.ala-settings,.ala-map-caption,.ala-presence-card,.ala-recent-card,.ala-tile,.ala-journey,.ala-bottom,.atlas-modern-header,.atlas-modern-back,.atlas-modern-header-tools a,.atlas-modern-tabs,.atlas-modern-tabs a,.atlas-modern-bottom,.atlas-feature-panel,.atlas-entry-form,.atlas-activity-card,.atlas-story-card,.atlas-story-comment,.atlas-weather-card,.atlas-mood-options button,.atlas-memory-tile,.atlas-understanding-answer,.atlas-segmented button,.atlas-activity-sheet,.atlas-person-note,.atlas-load-more,.atlas-alert,.atlas-filterbar .atlas-search,.atlas-mood-words button,.app-settings-bar,.app-settings-bar a,.app-option-section,.app-color-preset,.app-upload,.app-settings-message,.writing-page,.writing-composer,.writing-tabs button,.atlas-writing-activity .atlas-activity-pane,.atlas-writing-activity .atlas-notifications,.atlas-invitation-row,.atlas-invitation-row button,.dialog-content,.auth-card,.wheel-result,.wheel-today,.wheel-shortcuts a,.wheel-picker select,.wheel-upload-badge){
+ background:var(--at-card)!important;color:var(--at-ink)!important;border-color:var(--at-line)!important
+}
+html[data-atlas-device-theme] :is(.ala-tile,.atlas-story-comment,.atlas-person-note,.atlas-understanding-answer,.atlas-entry-form,.writing-composer,.app-shared-note,.atlas-item-type,.atlas-sheet-close,.wheel-history-mark,.ala-recent-symbol,.atlas-action-link.secondary){background:var(--at-soft)!important;color:var(--at-ink)!important;border-color:var(--at-line)!important}
+html[data-atlas-device-theme] .ala-tile:nth-child(even){background:var(--at-card)!important}
+html[data-atlas-device-theme] :is(.atlas-modern-hero,.ala-map-caption){background:linear-gradient(130deg,var(--at-soft),var(--at-card))!important;border-color:var(--at-line)}
+html[data-atlas-device-theme] .atlas-modern-hero:after{color:var(--at-line);opacity:.35}
+html[data-atlas-device-theme] :is(.ala-brand>span,.ala-status-copy strong,.ala-map-caption h1,.ala-section-header h2,.atlas-activity-card h3,.atlas-story-card h3,.atlas-story-text,.atlas-writing-body .writing-page h3,.atlas-writing-body .writing-body,.atlas-writing-activity .atlas-activity-pane h2,.app-settings-main h1,.app-settings-bar>span,.app-color-preset>strong,.wheel-result h2){color:var(--at-ink)!important}
+html[data-atlas-device-theme] :is(.ala-presence,.ala-section-header a,.ala-recent-card p,.ala-quote,.ala-personalize,.ala-map-caption p,.ala-bottom>a,.atlas-modern-brand small,.atlas-modern-hero p,.atlas-modern-overline,.atlas-modern-bottom a,.atlas-entry-form label,.atlas-count,.atlas-loading,.atlas-activity-card>p,.atlas-story-card small,.atlas-story-card>p,.atlas-weather-card p,.atlas-weather-card small,.atlas-field-help,.atlas-memory-tile small,.atlas-empty,.atlas-person-note p,.atlas-person-note strong,.atlas-modern-footnote,.atlas-understanding-answer p,.atlas-understanding-answer strong,.atlas-section-title span,.atlas-writing-invitations>summary,.atlas-invitation-row small,.app-option-title p,.app-accent-row small,.app-upload small,.app-shared-note p,.app-shared-note small,.app-settings-bottom,.wheel-result p,.wheel-result>span,.wheel-history-row small,.wheel-empty,.wheel-section-title a,.auth-card>p,.dialog-content>p,.cartography-muted){color:var(--at-muted)!important}
+html[data-atlas-device-theme] :is(.ala-bottom>a.ala-selected,.atlas-modern-bottom a.selected,.app-color-preset.chosen){background:var(--at-soft)!important;color:var(--at-accent)!important;border-color:var(--at-accent)!important}
+html[data-atlas-device-theme] :is(.atlas-modern-tabs a.selected,.atlas-submit,.atlas-segmented button.chosen,.atlas-mood-options button.chosen,.atlas-action-link:not(.secondary),.app-save,.atlas-writing-body .button-dark,.writing-tabs button[aria-pressed=true],.cartography button[aria-pressed=true],.cartography button[type=submit],.button-dark,.atlas-inline-reply button){background:var(--at-accent)!important;color:var(--at-on)!important;border-color:var(--at-accent)!important}
+html[data-atlas-device-theme] :is(.ala-tile svg,.ala-settings,.ala-globe,.ala-note svg,.atlas-item-actions button,.atlas-count a,.atlas-modern-header-tools a,.atlas-modern-back,.atlas-search svg,.atlas-writing-body .text-button,.app-settings-eyebrow,.app-settings-main h1 em,.app-option-title svg,.app-remove-photo,.wheel-result a,.wheel-shortcuts svg,.wheel-customize){color:var(--at-accent)!important}
+html[data-atlas-device-theme] :is(.atlas-modern-app,.atlas-appearance-app,.auth-card,.atlas-app) :is(input:not([type=color]):not([type=radio]):not([type=checkbox]):not([type=file]):not([type=hidden]),textarea,select,option){background:var(--at-card)!important;color:var(--at-ink)!important;border-color:var(--at-line)!important}
+html[data-atlas-device-theme] :is(input,textarea)::placeholder{color:var(--at-muted);opacity:.9}
+html[data-atlas-device-theme] :is(.cartography button,.cartography-perspective,.cartography .cart-matrix-row,.cartography-overview,.atlas-writing-body .studio-form fieldset,.atlas-item-actions,.wheel-section-title){border-color:var(--at-line)}
+html[data-atlas-device-theme] .cartography button:not([aria-pressed=true]):not([type=submit]){background:var(--at-soft);color:var(--at-ink)}
+html[data-atlas-device-theme] .atlas-wheel-app{background:linear-gradient(180deg,var(--at-sky),var(--at-glow) 38%,var(--at-top) 68%,var(--at-bottom))!important;color:#fff8ef}
+html[data-atlas-device-theme] .atlas-wheel-app::before{background:linear-gradient(180deg,var(--at-sky),transparent 45%,var(--at-bottom));opacity:.35}
+html[data-atlas-device-theme] .wheel-skyline{background-image:linear-gradient(180deg,color-mix(in srgb,var(--at-sky) 80%,transparent),color-mix(in srgb,var(--at-glow) 45%,transparent),transparent),var(--atlas-photo)}
+html[data-atlas-device-theme] .wheel-bottom{background:var(--at-sky);border-color:var(--at-line)}
+html[data-atlas-device-theme] .wheel-bottom .selected{background:var(--at-glow)}
+html[data-atlas-device-theme] .ala-mood{background:linear-gradient(120deg,var(--at-sky),var(--at-glow));color:#fff8ef}
+html[data-atlas-device-theme] .ala-mood-button{background:#fff1df;color:#483027!important}
+html[data-atlas-device-theme] .auth-page{background:var(--at-top)}
+html[data-atlas-device-theme] :is(.auth-card,.atlas-app) em{color:var(--at-accent)}
+html[data-atlas-device-theme] :is(.ala-world){filter:saturate(.75)}
+html[data-atlas-device-theme=ember] .ala-world,html[data-atlas-device-theme=midnight] .ala-world{filter:brightness(.8) saturate(.65)}
+html[data-atlas-device-theme] :is(button,a,input,textarea,select):focus-visible{outline-color:var(--at-accent)}
+@media print{html[data-atlas-device-theme] .atlas-modern-app,html[data-atlas-device-theme] body{background:white!important;color:black!important}html[data-atlas-device-theme] .cart-print{color:black!important;background:white!important}}
