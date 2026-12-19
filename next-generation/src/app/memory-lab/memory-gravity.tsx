@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {LivingAtlasNav} from "@/components/living-atlas-nav";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {motion,AnimatePresence,useReducedMotion} from "motion/react";
 
@@ -98,6 +99,7 @@ export default function MemoryGravity({writing,writingUnavailable}:{writing:Memo
  const chosen=visible.find(m=>m.id===selected)||visible[0];
  return <main className="mg-page">
   <header className="mg-header"><Link href="/universe">← Living Universe</Link><span>ATLAS EFFECTS / 02</span></header>
+  <LivingAtlasNav/>
   <section className="mg-intro"><p className="mg-kicker">MEMORY UNIVERSE · 记忆宇宙</p><h1>The gravity<br/>of <em>memories.</em></h1><p>Every moment has its own light. Pull one close, and the others follow.</p><div className="mg-mode"><button aria-pressed={!demo} disabled={loading||!actual.length} onClick={()=>{setSampleMode(false);setPage(0);setSelected("")}}>Our memories</button><button aria-pressed={demo} onClick={()=>{setSampleMode(true);setPage(0);setSelected("")}}>Demo stars</button><button className="mg-pause" aria-pressed={!moving} disabled={!!reduced} onClick={()=>setPaused(v=>!v)}>{reduced?"Reduced motion":paused?"Resume":"Pause"}</button></div></section>
   {(error||writingUnavailable)&&<p className="mg-notice">{error||"Shared writing could not load."} You can still explore available entries or demo stars.</p>}
   {loading&&!demo&&<p className="mg-notice" role="status">Loading your shared memories…</p>}
