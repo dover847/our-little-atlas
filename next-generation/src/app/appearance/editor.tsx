@@ -2,6 +2,7 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Camera, ChevronRight, Heart, ImagePlus, Palette, RefreshCcw, SlidersHorizontal, Trash2 } from "lucide-react";
+import { DeviceThemePicker } from "@/components/device-theme";
 import { SharedThemeSync } from "@/components/shared-theme-sync";
 import { PresencePulse } from "@/components/presence-pulse";
 import "./appearance.css";
@@ -119,6 +120,7 @@ export function AppearanceEditor({spaceId}:{spaceId:string}){
     <div className="app-settings-eyebrow"><Palette size={15}/> A SHARED LOOK FOR OUR WORLD</div>
     <h1>Make it feel<br/><em>like us.</em></h1>
     <p className="app-settings-lede">Choose the colors and photographs of our little world. Whatever you or Mia saves here becomes the setting on both phones until one of you changes it again.</p>
+    <DeviceThemePicker/>
     <section className="app-preview" style={{"--preview-color":accent,"--preview-tint":selected.color} as React.CSSProperties}>
      <div className="app-preview-back" style={{backgroundImage: preview?"url("+JSON.stringify(preview)+")":background?"url("+JSON.stringify(background)+")":"none"}}/>
      <div className="app-preview-heading">Our Little Atlas <span>✧</span></div>
@@ -127,7 +129,7 @@ export function AppearanceEditor({spaceId}:{spaceId:string}){
      <div className="app-preview-footer"><span>Preview of our shared atmosphere</span><span>{selected.name}</span></div>
     </section>
     <section className="app-option-section">
-     <div className="app-option-title"><div><h2>Color themes</h2><p>Seven moods, one shared home</p></div><SlidersHorizontal size={20}/></div>
+     <div className="app-option-title"><div><h2>Shared color themes</h2><p>Seven moods, one shared home</p></div><SlidersHorizontal size={20}/></div>
      <div className="app-color-grid" role="radiogroup" aria-label="Choose a shared color theme">
       {presets.map(p=><button key={p.id} type="button" role="radio" aria-checked={theme===p.id}
        className={"app-color-preset"+(theme===p.id?" chosen":"")}
