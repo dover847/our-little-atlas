@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {LivingAtlasNav} from "@/components/living-atlas-nav";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {motion,AnimatePresence,useReducedMotion} from "motion/react";
 import catalog from "@/data/cartography.json";
@@ -69,6 +70,7 @@ export default function NeuralGarden({official=false}:{official?:boolean}={}){
  function changePage(p:number){setPage(p);setSelected(group.items[p*pageSize].id)}
  return <main className="ng-page" lang={zh?"zh-Hans":"en"}>
  <header className="ng-header"><Link href="/home">← {t("Atlas home","地图首页")}</Link><span>ATLAS / 04</span><button onClick={()=>setZh(v=>!v)}>{zh?"EN":"中文"}</button></header>
+ <LivingAtlasNav zh={zh}/>
  <section className="ng-intro"><p className="ng-kicker">{t("THE CARTOGRAPHY OF US / NEURAL GARDEN","联结地图 / 心灵花园")}</p><h1>{t("A garden of","一座生长的")}<br/><em>{t("understanding.","理解花园。")}</em></h1><p>{t("Every concept has two independent roots. Open a bloom to discover what each of you has chosen to share.","每个概念有两个独立的根。打开花朵，探索彼此主动分享的视角。")}</p></section>
  <div className="ng-toolbar"><Link className="ng-open" href="/atlas/cartography?view=classic">{t("Classic view · Notes & history","经典视图 · 笔记与历史")} ↗</Link></div>
  <section className="ng-toolbar"><label>{t("Choose a territory","选择领域")}<select value={group.id} onChange={e=>{const g=groups.find(g=>g.id===e.target.value);if(g)go(g)}}>{groups.map(g=><option key={g.id} value={g.id}>{t(g.en,g.zh)}</option>)}</select></label><label>{t("Find a concept","查找概念")}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Trust, goodwill, freedom…","信任、善意、自由……")}/></label>{query.trim()&&<div className="ng-results">{results.length?results.map(r=><button key={r.item.id} onClick={()=>go(r.group,r.item.id)}>{t(r.item.en,r.item.zh)}<small>{t(r.group.en,r.group.zh)}</small></button>):<p>{t("No matching concepts","没有匹配的概念")}</p>}</div>}</section>
