@@ -1,33 +1,33 @@
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { SignInForm } from "./form";
+import { EntranceAtmosphere } from "./entrance-atmosphere";
+import "./entrance.css";
 import { forgotPasswordUrl } from "@/lib/atlas-url";
 
 export default function SignIn() {
   return (
-    <main className="auth-page">
+    <main className="auth-page atlas-entrance">
+      <EntranceAtmosphere/>
       <section className="auth-card">
         <p className="eyebrow">
           <LockKeyhole
             size={16}
             style={{ display: "inline", marginRight: 8 }}
           />
-          YOUR OWN LITTLE PLACE
+          OUR LITTLE ATLAS · 我们的小地图
         </p>
         <h1>
-          A familiar place.
+          A world of our own.
           <br />
-          <em>A door of your own.</em>
+          <em>Come in.</em>
         </h1>
         <p>
-          Sign in with your individual preview account. The shared password for
-          your original atlas does not apply here.
+          A private world for two independent lives. Sign in with your own email and password.
         </p>
         <SignInForm />
         <Link href={forgotPasswordUrl} className="auth-back">Forgot password? · 忘记密码？</Link>
-        <p>
-          This preview is invite-only. Your existing memories remain in the original atlas.
-        </p>
+        <p className="entry-footnote">Private, by invitation only. · 仅限受邀成员。</p>
         <Link href="/activate" className="auth-back">Activate an emailed account invitation →</Link><br/>
         <Link href="/explore" className="auth-back">
           <ArrowLeft size={14} />
