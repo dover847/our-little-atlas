@@ -134,6 +134,7 @@ export function SharedWheel({spaceId}:{spaceId:string}){
    <ProfilePair/>
    <div className="wheel-connected"><PresencePulse spaceId={spaceId}/></div>
    <div className="wheel-location"><Compass size={14}/> Jerusalem <Heart size={13} fill="currentColor"/> Shenzhen, China</div>
+   <Link href="/portal-lab" className="wheel-customize" style={{margin:"8px 0 14px"}}><Sparkles size={18}/> Portal of Possibilities · Try the 3D wheel ↗</Link>
    <div className="wheel-picker">
     <label htmlFor="wheel-chapter-category">What shall we discover together?</label>
     <select id="wheel-chapter-category" value={category} disabled={spinning||!atlas} onChange={e=>setCategory(e.target.value)}>
