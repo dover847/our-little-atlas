@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./device-theme.css";
+import { DeviceThemeSync } from "@/components/device-theme";
 
 export const metadata: Metadata = {
   title: "Our Little Atlas · A world of possibilities",
@@ -23,7 +25,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><DeviceThemeSync/>{children}</body>
     </html>
   );
 }
