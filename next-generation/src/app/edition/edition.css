@@ -1,0 +1,29 @@
+.correspondence-edition{--ed-paper:#e3d6bf;--ed-ink:#352c25;--ed-muted:#6a5747;--ed-rule:#9c8b74;--ed-accent:#694936;--ed-plate:#473d32;--ed-gold:#e7d4aa;min-height:100dvh;width:100%;max-width:760px;margin:0 auto;background:var(--ed-paper);color:var(--ed-ink);font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;box-shadow:0 0 80px #17100b16;color-scheme:light}
+.correspondence-edition .ed-masthead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 24px 18px;border-bottom:1px solid var(--ed-rule);font-size:11px;font-weight:600;letter-spacing:.16em}
+.ed-content{padding:0 24px}
+.ed-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:.11em;color:var(--ed-muted);padding:14px 0 0}
+.ed-tools>div{display:flex;gap:6px}
+.ed-tools button{min-height:38px;min-width:38px;font-size:11px;letter-spacing:0;border-bottom:2px solid transparent}
+.ed-tools button[aria-pressed=true]{border-color:var(--ed-accent);font-weight:700;color:var(--ed-ink)}
+.ed-hero{padding-top:22px}
+.correspondence-edition .ed-kicker{font-size:11px;line-height:1.6;text-transform:uppercase;letter-spacing:.17em;color:var(--ed-muted)}
+.correspondence-edition .ed-hero h1{font-size:clamp(47px,9.4vw,83px);line-height:.98;letter-spacing:-.055em;font-family:inherit;font-weight:400;margin:12px 0 0}
+.ed-hero h1 i{font-weight:400}
+.ed-intro{font-size:16px;line-height:1.65;max-width:38ch;color:var(--ed-muted);margin-top:22px}
+.ed-engraving{position:relative;overflow:hidden;margin:28px 0 0;aspect-ratio:2.125;background:var(--ed-plate);color:var(--ed-gold)}
+.ed-engraving svg{position:absolute;inset:0;width:100%;height:100%}
+.ed-engraving figcaption{position:absolute;bottom:12px;left:12px;font-size:9px;letter-spacing:.16em;text-shadow:0 1px 2px var(--ed-plate)}
+.ed-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ed-rule);margin-top:22px}
+.ed-chapters button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-height:55px;border-bottom:3px solid transparent;padding:4px 4px 10px 0;color:var(--ed-muted);font-family:inherit}
+.ed-chapters button span{font-size:11px}.ed-chapters button strong{font-size:clamp(11px,3vw,15px);font-weight:400;overflow-wrap:anywhere}
+.ed-chapters button[aria-pressed=true]{border-bottom-color:var(--ed-accent);color:var(--ed-ink)}.ed-chapters button[aria-pressed=true] strong{font-weight:700}
+.ed-chapter{padding-top:23px}.correspondence-edition h2{font-family:inherit;font-size:clamp(30px,6.7vw,44px);letter-spacing:-.035em;line-height:1.13;font-weight:400;margin:9px 0}
+.ed-description{color:var(--ed-muted);font-size:16px;line-height:1.65}
+.ed-links{margin-top:14px;border-top:1px solid var(--ed-rule)}
+.ed-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:49px;padding:10px 0;border-bottom:1px solid var(--ed-rule);font-size:15px}
+.ed-links a:hover,.ed-recent a:hover,.ed-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.ed-recent,.ed-index{margin-top:34px}.ed-recent a{display:block;font-size:21px;line-height:1.4;margin-top:8px;overflow-wrap:anywhere}.ed-date{font-size:12px;color:var(--ed-muted);margin-top:5px}
+.ed-footer{margin-top:36px;border-top:1px solid var(--ed-rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.08em;padding:18px 0 max(24px,env(safe-area-inset-bottom));color:var(--ed-muted)}
+.correspondence-edition :is(a,button):focus-visible{outline:2px solid var(--ed-accent);outline-offset:3px}
+@media(min-width:640px){.ed-content{padding:0 48px}.correspondence-edition .ed-masthead{padding:28px 48px}.ed-hero{padding-top:35px}.ed-engraving{margin-top:34px}.ed-chapters{margin-top:28px}.ed-chapters button{min-height:65px}}
+@media(prefers-reduced-motion:reduce){.correspondence-edition *{scroll-behavior:auto}}
