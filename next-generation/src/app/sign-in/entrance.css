@@ -1,0 +1,23 @@
+.auth-page.atlas-entrance,html[data-atlas-device-theme] .auth-page.atlas-entrance{position:relative;isolation:isolate;min-height:100dvh;overflow:hidden;padding:46px 22px 64px;background:radial-gradient(ellipse at 18% 12%,#344b49 0%,transparent 56%),radial-gradient(ellipse at 86% 85%,#4b392f 0%,transparent 54%),linear-gradient(150deg,#101e28,#12272e 52%,#172523);color:#f2e4cd;color-scheme:dark}
+.entry-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:-1}
+.entry-light{position:absolute;border-radius:50%;width:65%;height:60%;filter:blur(65px);opacity:.25;will-change:transform}
+.entry-light-gold{background:#b4814c;top:-28%;left:-18%}.entry-light-blue{background:#669d9d;right:-30%;bottom:-17%}
+.entry-floating-word{position:absolute;display:block;white-space:nowrap;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-style:italic;line-height:1.2;letter-spacing:-.035em;will-change:transform,opacity}
+.entry-ripples{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.auth-page.atlas-entrance .auth-card{position:relative;z-index:1;width:min(440px,100%);padding:30px 30px 27px;background:linear-gradient(150deg,#20312ff0,#17252df5)!important;border:1px solid #c4a77966!important;color:#f2e4cd!important;box-shadow:0 16px 70px #040c13a1,0 0 28px #d4bb8610;border-radius:16px;backdrop-filter:blur(10px)}
+.auth-page.atlas-entrance .auth-card .eyebrow{font-size:10px;letter-spacing:.19em;color:#dbc497!important}
+.auth-page.atlas-entrance .auth-card h1{font-size:clamp(35px,8vw,49px);line-height:1.06;margin:21px 0 13px;font-family:Georgia,"Songti SC",serif;font-weight:400;letter-spacing:-.045em}
+.auth-page.atlas-entrance .auth-card h1 em{color:#e6c58f!important;font-weight:400}
+.auth-page.atlas-entrance .auth-card>p{color:#cbd6cd!important;font-size:13px;line-height:1.65}
+.auth-page.atlas-entrance .auth-card form{margin:22px 0 5px}
+.auth-page.atlas-entrance .auth-card label{font-size:12px;color:#e0d8c6;margin:12px 0 6px}
+.auth-page.atlas-entrance .auth-card input{background:#111f27!important;color:#f2e4cd!important;border:1px solid #8a9a8c99!important;min-height:47px;padding:11px 12px;border-radius:6px;caret-color:#e6c58f;font-size:16px}
+.auth-page.atlas-entrance .auth-card input:autofill{box-shadow:0 0 0 100px #223239 inset}
+.auth-page.atlas-entrance .auth-card .button-dark{display:flex;align-items:center;justify-content:center;gap:12px;background:#e4c58f!important;color:#202c29!important;border:1px solid #e4c58f!important;border-radius:6px;min-height:49px;font-size:14px;font-weight:650}
+.auth-page.atlas-entrance .auth-card .auth-back{color:#e0c693;font-size:12px;margin-top:14px;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+.auth-page.atlas-entrance .auth-card .entry-footnote{margin-top:15px;border-top:1px solid #b29d7839;padding-top:14px;font-size:11px}
+.auth-page.atlas-entrance .auth-error{color:#ffd0c2!important;font-size:12px;line-height:1.5;margin-top:10px}
+.auth-page.atlas-entrance :is(a,button,input):focus-visible{outline:2px solid #f1d59e!important;outline-offset:3px}
+.entry-motion-toggle{position:absolute;z-index:2;bottom:max(10px,env(safe-area-inset-bottom));right:15px;min-height:34px;padding:6px 10px;color:#d5d9cc;background:#13262bd9;border:1px solid #d7c18a44;border-radius:20px;font-size:10px}
+@media(max-width:480px){.auth-page.atlas-entrance,html[data-atlas-device-theme] .auth-page.atlas-entrance{padding:92px 20px 100px}.auth-page.atlas-entrance .auth-card{padding:24px 22px}.entry-floating-word{letter-spacing:-.045em}.entry-motion-toggle{bottom:10px}.auth-page.atlas-entrance .auth-card h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.entry-atmosphere *{animation:none!important;transition:none!important}.entry-floating-word,.entry-light{will-change:auto}}
