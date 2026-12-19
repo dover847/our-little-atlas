@@ -1,85 +1,160 @@
 "use client";
-import {useEffect,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from "react";
-import {motion,useReducedMotion} from "motion/react";
+import {useEffect,useRef,useState} from "react";
+import {useReducedMotion} from "motion/react";
 
-const phrases=[
- {text:"a world between",x:3,y:6,size:"clamp(31px,7vw,104px)",angle:-8,duration:19,color:"#d7ba88",opacity:.31},
- {text:"善意",x:73,y:3,size:"clamp(38px,8vw,112px)",angle:6,duration:17,color:"#9dc9bb",opacity:.29},
- {text:"freedom",x:-5,y:25,size:"clamp(41px,9vw,128px)",angle:-13,duration:20,color:"#b0cfd0",opacity:.27},
- {text:"共同天空",x:65,y:27,size:"clamp(26px,6vw,86px)",angle:9,duration:23,color:"#cfb181",opacity:.24},
- {text:"closeness",x:70,y:48,size:"clamp(39px,8vw,118px)",angle:-7,duration:18,color:"#d7b99d",opacity:.28},
- {text:"记忆",x:2,y:53,size:"clamp(42px,9vw,115px)",angle:7,duration:22,color:"#abc8ba",opacity:.26},
- {text:"goodwill",x:6,y:76,size:"clamp(43px,9vw,126px)",angle:-8,duration:16,color:"#e0c291",opacity:.34},
- {text:"自由",x:78,y:72,size:"clamp(42px,9vw,122px)",angle:-6,duration:21,color:"#9dc9bb",opacity:.28},
- {text:"becoming",x:48,y:90,size:"clamp(37px,8vw,111px)",angle:4,duration:24,color:"#bfd0d3",opacity:.30},
- {text:"room for everything unwritten",x:4,y:95,size:"clamp(17px,3.8vw,48px)",angle:-4,duration:19,color:"#cfb181",opacity:.26},
+const streams=[
+ "goodwill   ·   善意   ·   a world between   ·   共同天空   ·   freedom   ·   自由   ·   ",
+ "two independent worlds   ·   相遇   ·   shared sky   ·   记忆   ·   closeness   ·   ",
+ "becoming   ·   成长   ·   quiet moments   ·   靠近   ·   discovery   ·   探索   ·   ",
+ "room for everything unwritten   ·   联结   ·   memory   ·   温情   ·   ",
 ];
+type Glyph={text:string;x:number;y:number;size:number;ink:string;phase:number;alpha:number;dissolve:number;particles:Dot[];px:number;py:number;angle:number;stretch:number};
+type Dot={x:number;y:number;vx:number;vy:number;ox:number;oy:number;r:number};
+type Wave={x:number;y:number;at:number;strength:number};
+type Wake={x:number;y:number;at:number};
+type Touch={id:number;x:number;y:number;start:number;lastWave:number;lastX:number;lastY:number};
 
-type Ripple={id:number;x:number;y:number};
 export function EntranceAtmosphere(){
  const [paused,setPaused]=useState(false);
- const [ripples,setRipples]=useState<Ripple[]>([]);
  const reduced=useReducedMotion();
  const moving=!paused&&!reduced;
- const layer=useRef<HTMLDivElement>(null);
- const frame=useRef(0),resetTimer=useRef<ReturnType<typeof setTimeout>|null>(null),nextRipple=useRef(0);
- const lastRipple=useRef<{x:number;y:number;at:number}|null>(null);
- const pointer=useRef<{x:number;y:number}|null>(null);
- function resetLetters(){
-  if(frame.current){cancelAnimationFrame(frame.current);frame.current=0;}
-  pointer.current=null;
-  layer.current?.querySelectorAll<HTMLElement>(".entry-glyph-shard").forEach(el=>{
-   el.style.removeProperty("--scatter-x");el.style.removeProperty("--scatter-y");el.style.removeProperty("--scatter-angle");el.style.removeProperty("--scatter-light");
-  });
- }
+ const canvasRef=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{
-  if(!moving){resetLetters();setRipples([]);}
-  return ()=>{if(frame.current)cancelAnimationFrame(frame.current);frame.current=0;if(resetTimer.current)clearTimeout(resetTimer.current);};
- },[moving]);
- function scatter(x:number,y:number){
-  if(!moving||!layer.current)return;
-  if(resetTimer.current){clearTimeout(resetTimer.current);resetTimer.current=null;}
-  pointer.current={x,y};
-  if(frame.current)return;
-  frame.current=requestAnimationFrame(()=>{
-   frame.current=0;
-   const p=pointer.current;if(!p||!layer.current)return;
-   const radius=window.innerWidth<600?148:200;
-   const results=Array.from(layer.current.querySelectorAll<HTMLElement>(".entry-glyph")).map(el=>{
-    const box=el.getBoundingClientRect(),dx=box.left+box.width/2-p.x,dy=box.top+box.height/2-p.y;
-    const distance=Math.hypot(dx,dy),force=Math.max(0,1-distance/radius);
-    const angle=distance<2?Number(el.dataset.index||0)*2.39996:Math.atan2(dy,dx);
-    return {el:el.firstElementChild as HTMLElement,dx:Math.cos(angle)*force*112,dy:Math.sin(angle)*force*95,turn:Math.sin(angle)*force*48,force};
-   });
-   for(const {el,dx,dy,turn,force} of results){
-    if(!el)continue;
-    el.style.setProperty("--scatter-x",dx.toFixed(1)+"px");el.style.setProperty("--scatter-y",dy.toFixed(1)+"px");
-    el.style.setProperty("--scatter-angle",turn.toFixed(1)+"deg");el.style.setProperty("--scatter-light",(1+force*1.3).toFixed(2));
+  const canvas=canvasRef.current;if(!canvas)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const mask=document.createElement("canvas");
+  const m=mask.getContext("2d",{willReadFrequently:true});if(!m)return;
+  let width=0,height=0,frame=0,last=0,disposed=false;
+  let glyphs:Glyph[]=[],waves:Wave[]=[],wake:Wake[]=[],touch:Touch|null=null;
+  const samples=new Map<string,{x:number;y:number}[]>();
+  const inks=["#e7c58d","#a5d7ce","#d3dfd1","#d6aa8b"];
+  const font=(size:number)=>"italic "+size+"px Georgia, 'Songti SC', 'Noto Serif CJK SC', serif";
+  function sample(text:string,size:number){
+   const key=text+":"+size;
+   const cached=samples.get(key);if(cached)return cached;
+   if(!m)return [];
+   const n=Math.ceil(size*2.3);mask.width=n;mask.height=n;
+   m.font=font(size);m.textAlign="center";m.textBaseline="middle";m.fillStyle="#fff";m.fillText(text,n/2,n/2);
+   const pixels=m.getImageData(0,0,n,n).data;
+   const dots:{x:number;y:number}[]=[];const step=Math.max(3,Math.floor(size/12));
+   for(let y=0;y<n;y+=step)for(let x=0;x<n;x+=step)if(pixels[(y*n+x)*4+3]>105)dots.push({x:x-n/2,y:y-n/2});
+   const result=dots.length>48?dots.filter((_,i)=>i%Math.ceil(dots.length/48)===0):dots;
+   samples.set(key,result);return result;
+  }
+  function rebuild(){
+   if(!canvas||!ctx)return;
+   const box=canvas.getBoundingClientRect();width=Math.round(box.width);height=Math.round(box.height);
+   if(width<1||height<1)return;
+   const dpr=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(2300000/(width*height)));
+   canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
+   glyphs=[];waves=[];wake=[];touch=null;samples.clear();
+   const base=Math.max(26,Math.min(57,Math.round(width*.092)));
+   const pitch=Math.max(69,Math.round(base*1.85));
+   const rows=Math.min(30,Math.ceil(height/pitch)+1);
+   for(let row=0;row<rows;row++){
+    const size=base+(row%3-1)*5;ctx.font=font(size);
+    const phrase=streams[row%streams.length];
+    let x=-size*(1+row%4),i=0;
+    while(x<width+size&&glyphs.length<1000){
+     const ch=Array.from(phrase)[i%Array.from(phrase).length],advance=Math.max(size*.19,ctx.measureText(ch).width)+size*.012;
+     if(ch!==" ")glyphs.push({text:ch,x:x+advance/2,y:47+row*pitch,size,ink:inks[row%inks.length],phase:row*.68,alpha:row%3===0?.60:.43,dissolve:0,particles:[],px:x+advance/2,py:47+row*pitch,angle:0,stretch:1});
+     x+=advance;i++;
+    }
    }
-  });
- }
- function ripple(x:number,y:number,force=false){
-  if(!moving||!layer.current)return;
-  const now=performance.now(),last=lastRipple.current;
-  if(!force&&last&&(now-last.at<160||Math.hypot(x-last.x,y-last.y)<55))return;
-  lastRipple.current={x,y,at:now};
-  const box=layer.current.getBoundingClientRect(),id=++nextRipple.current;
-  setRipples(old=>[...old.slice(-3),{id,x:x-box.left,y:y-box.top}]);
- }
- function down(e:ReactPointerEvent<HTMLDivElement>){scatter(e.clientX,e.clientY);ripple(e.clientX,e.clientY,true);}
- function move(e:ReactPointerEvent<HTMLDivElement>){scatter(e.clientX,e.clientY);if(e.pointerType!=="mouse"||e.buttons)ripple(e.clientX,e.clientY);}
- function release(){if(resetTimer.current)clearTimeout(resetTimer.current);resetTimer.current=setTimeout(resetLetters,320);}
+   paint(0,1);if(moving)start();
+  }
+  function addWave(x:number,y:number,now:number,strength:number){waves.push({x,y,at:now,strength});if(waves.length>16)waves.shift()}
+  function paint(now:number,dt:number){
+   if(!ctx||width<1||height<1)return;
+   const time=now/1000;
+   ctx.clearRect(0,0,width,height);
+   const glow=ctx.createLinearGradient(0,0,width,height);
+   glow.addColorStop(0,"#ad94572b");glow.addColorStop(.48,"#4a918b12");glow.addColorStop(1,"#9ba77c20");
+   ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+   waves=waves.filter(w=>now-w.at<2300);wake=wake.filter(w=>now-w.at<850);
+   // All lines and glyphs are driven by the same spatial wave field.
+   function flow(x:number,y:number){
+    const a=x*.014+y*.009-time*.85;
+    let dx=10*Math.cos(a*.72),dy=12*Math.sin(a)+6*Math.sin(x*.008-y*.012+time*.55),tilt=.14*Math.cos(a);
+    for(const w of waves){
+     const age=(now-w.at)/1000,d=Math.hypot(x-w.x,y-w.y),front=d-age*310;
+     const envelope=Math.exp(-Math.pow(front/82,2))*Math.exp(-age*.65)*w.strength;
+     const wave=Math.sin(front*.047)*envelope;
+     const safe=Math.max(1,d);dx+=(x-w.x)/safe*wave*33;dy+=(y-w.y)/safe*wave*36;tilt+=wave*.28;
+    }
+    if(touch){
+     const dxp=x-touch.x,dyp=y-touch.y,dist=Math.hypot(dxp,dyp),pull=Math.max(0,1-dist/150);
+     dx+=dxp*pull*.24;dy+=dyp*pull*.24;
+    }
+    return {x:x+dx,y:y+dy,angle:tilt};
+   }
+   // Fine current lines unite the rows into a single surface.
+   ctx.lineWidth=.8;
+   for(let y=25;y<height;y+=Math.max(48,Math.min(90,width*.16))){
+    ctx.beginPath();for(let x=-20;x<=width+20;x+=16){const f=flow(x,y);if(x===-20)ctx.moveTo(f.x,f.y);else ctx.lineTo(f.x,f.y)}
+    ctx.strokeStyle="#c3cdb62b";ctx.stroke();
+   }
+   // Travelling rings visibly carry the disturbance through the whole field.
+   for(const wave of waves){
+    const age=(now-wave.at)/1000,r=age*310;if(r<1)continue;
+    ctx.beginPath();ctx.arc(wave.x,wave.y,r,0,Math.PI*2);ctx.strokeStyle="rgba(222,197,150,"+Math.max(0,.38*wave.strength*(1-age/2.3))+")";ctx.lineWidth=1.3;ctx.stroke();
+   }
+   if(wake.length>1){
+    ctx.lineCap="round";
+    for(let i=1;i<wake.length;i++){
+     const a=wake[i-1],b=wake[i],opacity=Math.max(0,1-(now-b.at)/850);
+     ctx.strokeStyle="rgba(221,212,171,"+opacity*.52+")";ctx.lineWidth=2+opacity*3;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+   }
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   for(const g of glyphs){
+    const f=flow(g.x,g.y);g.px=f.x;g.py=f.y;g.angle=f.angle;g.stretch=1+Math.min(.24,Math.abs(f.angle)*.4);
+    const distance=touch?Math.hypot(g.px-touch.x,g.py-touch.y):Infinity;
+    const dissolving=!!touch&&now-touch.start>400&&distance<118;
+    const target=dissolving?Math.max(.72,1-distance/180):0;
+    g.dissolve+=(target-g.dissolve)*Math.min(1,dt*.085);
+    if(g.dissolve>.06&&!g.particles.length){
+     g.particles=sample(g.text,g.size).map((p,i)=>({ox:p.x,oy:p.y,x:g.px+p.x,y:g.py+p.y,vx:Math.cos(i*2.39996)*3,vy:Math.sin(i*2.39996)*3,r:i%5===0?1.65:1.1}));
+    }
+    if(g.dissolve<.012&&!dissolving){g.dissolve=0;g.particles=[]}
+    if(g.dissolve<.995){
+     ctx.save();ctx.translate(g.px,g.py);ctx.rotate(g.angle);ctx.scale(g.stretch,1);ctx.font=font(g.size);ctx.fillStyle=g.ink;ctx.globalAlpha=g.alpha*(1-g.dissolve);ctx.fillText(g.text,0,0);ctx.restore();
+    }
+    if(g.particles.length){
+     const c=Math.cos(g.angle),s=Math.sin(g.angle);
+     for(const p of g.particles){
+      const hx=g.px+p.ox*c-p.oy*s,hy=g.py+p.ox*s+p.oy*c;
+      let ax=(hx-p.x)*.035,ay=(hy-p.y)*.035;
+      if(dissolving&&touch){
+       const dx=touch.x-p.x,dy=touch.y-p.y,d=Math.max(9,Math.hypot(dx,dy));
+       const force=Math.max(0,1-d/190)*1.65;
+       // Attraction and a perpendicular current form a small luminous vortex.
+       ax+=dx/d*force-dy/d*force*.9;ay+=dy/d*force+dx/d*force*.9;
+      }
+      p.vx=(p.vx+ax*dt)*Math.pow(.83,dt);p.vy=(p.vy+ay*dt)*Math.pow(.83,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;
+      ctx.globalAlpha=g.dissolve*.93;ctx.fillStyle=p.r>1.5?"#fff0bc":g.ink;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+     }
+     ctx.globalAlpha=1;
+    }
+   }
+   if(touch&&now-touch.start>400){
+    ctx.beginPath();ctx.arc(touch.x,touch.y,22+Math.sin(time*3)*3,0,Math.PI*2);ctx.strokeStyle="#efcf8f99";ctx.lineWidth=1.2;ctx.stroke();
+   }
+  }
+  function tick(now:number){frame=0;if(disposed||!moving||document.hidden)return;const dt=last?Math.min(2,(now-last)/16.667):1;last=now;paint(now,dt);frame=requestAnimationFrame(tick)}
+  function start(){if(!frame&&!disposed&&moving&&!document.hidden){last=0;frame=requestAnimationFrame(tick)}}
+  function location(e:PointerEvent){const box=canvas!.getBoundingClientRect();return {x:e.clientX-box.left,y:e.clientY-box.top}}
+  function down(e:PointerEvent){if(!moving||touch||e.button!==0)return;const p=location(e),now=performance.now();touch={id:e.pointerId,...p,start:now,lastWave:now,lastX:p.x,lastY:p.y};addWave(p.x,p.y,now,1.15);wake=[{...p,at:now}];canvas!.setPointerCapture(e.pointerId);start()}
+  function move(e:PointerEvent){if(!moving||!touch||e.pointerId!==touch.id)return;const p=location(e),now=performance.now(),dist=Math.hypot(p.x-touch.lastX,p.y-touch.lastY);touch.x=p.x;touch.y=p.y;if(dist>17&&now-touch.lastWave>85){addWave(p.x,p.y,now,.7);touch.lastWave=now;touch.lastX=p.x;touch.lastY=p.y}const end=wake[wake.length-1];if(!end||Math.hypot(p.x-end.x,p.y-end.y)>5){wake.push({...p,at:now});if(wake.length>55)wake.shift()}}
+  function release(e:PointerEvent){if(touch&&e.pointerId===touch.id){if(e.type==="pointerup")addWave(touch.x,touch.y,performance.now(),.65);touch=null}}
+  function visibility(){if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;touch=null;waves=[];wake=[]}else start()}
+  const observer=new ResizeObserver(rebuild);observer.observe(canvas);rebuild();
+  canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);document.addEventListener("visibilitychange",visibility);
+  return()=>{disposed=true;if(frame)cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",release);canvas.removeEventListener("pointercancel",release);canvas.removeEventListener("lostpointercapture",release)};
+ },[moving]);
  return <>
-  <div ref={layer} className={"entry-atmosphere"+(moving?" entry-in-motion":"")} aria-hidden="true" onPointerDown={down} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onPointerLeave={release}>
-   <motion.div className="entry-light entry-light-gold" animate={moving?{x:[0,50,-24,0],y:[0,30,-20,0],scale:[1,1.15,.95,1]}:{x:0,y:0,scale:1}} transition={moving?{duration:28,ease:"easeInOut",repeat:Infinity}:{duration:0}}/>
-   <motion.div className="entry-light entry-light-blue" animate={moving?{x:[0,-40,20,0],y:[0,35,-12,0],scale:[1,1.1,.95,1]}:{x:0,y:0,scale:1}} transition={moving?{duration:32,ease:"easeInOut",repeat:Infinity}:{duration:0}}/>
-   {phrases.map((p,i)=><motion.span key={p.text} className="entry-floating-word" style={{left:p.x+"%",top:p.y+"%",fontSize:p.size,color:p.color,"--wave-height":(13+i%3*4)+"px"} as CSSProperties} initial={false} animate={moving?{x:[0,i%2===0?45:-40,i%2===0?-24:24,0],y:[0,-18,13,0],rotate:[p.angle,p.angle+7,p.angle-5,p.angle],opacity:[p.opacity+.12,p.opacity+.22,p.opacity+.08,p.opacity+.12]}:{x:0,y:0,rotate:p.angle,opacity:p.opacity+.12}} transition={moving?{duration:p.duration,repeat:Infinity,ease:"easeInOut",delay:-i*1.7}:{duration:0}}>
-    {Array.from(p.text).map((letter,j)=><span key={j} className="entry-glyph" data-index={j} style={{"--wave-delay":(-j*.18-i*.65)+"s","--wave-duration":(3.4+i%4*.55)+"s"} as CSSProperties}><span className="entry-glyph-shard"><span className="entry-glyph-wave">{letter===" "?"\u00a0":letter}</span></span></span>)}
-   </motion.span>)}
-   <svg className="entry-ripples" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#d3b98a" strokeWidth=".55" opacity=".19">{Array.from({length:8},(_,i)=><path key={i} d={`M-70 ${140+i*39} C100 ${40+i*39} 250 ${330+i*37} 420 ${180+i*39} S640 ${80+i*39} 710 ${240+i*39}`}/>)}</g></svg>
-   {ripples.map(r=><span key={r.id} className="entry-touch-ripple" style={{left:r.x,top:r.y}} onAnimationEnd={()=>setRipples(old=>old.filter(v=>v.id!==r.id))}/>)}
-  </div>
-  <p className="entry-touch-hint">{moving?"Touch the words · 触碰文字":"A quiet entrance · 静谧入口"}</p>
+  <div className="entry-atmosphere entry-liquid-field" aria-hidden="true"><canvas ref={canvasRef} className="entry-liquid-canvas"/></div>
+  <p className="entry-touch-hint">{moving?"Touch · glide · hold / 触碰 · 滑动 · 长按":"A quiet entrance · 静谧入口"}</p>
   <button className="entry-motion-toggle" type="button" aria-pressed={paused||!!reduced} onClick={()=>setPaused(v=>!v)} disabled={!!reduced}>{reduced?"Reduced motion · 静态":paused?"Resume motion · 继续动画":"Pause motion · 暂停动画"}</button>
  </>;
 }
