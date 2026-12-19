@@ -17,7 +17,7 @@ export default async function CartographyPage({searchParams}:{searchParams:Promi
  if(!user||!user.email_confirmed_at)redirect("/sign-in");
  const {data:member,error}=await client.from("space_memberships").select("space_id,role").eq("user_id",user.id).limit(1).maybeSingle();
  if(error||!member)redirect("/space");
- if(!item&&view!=="classic")return <NeuralGarden official/>;
+ if(!item&&view!=="classic")return <><SharedThemeSync/><PresencePulse spaceId={member.space_id as string} quiet/><NeuralGarden official/></>;
  return <div className="atlas-modern-app"><SharedThemeSync/><PresencePulse spaceId={member.space_id as string} quiet/>
  <header className="atlas-modern-header"><Link href="/home" className="atlas-modern-back" aria-label="Home"><ArrowLeft size={19}/></Link><div className="atlas-modern-brand"><strong>Our Little Atlas ✧</strong><small>THE CARTOGRAPHY OF US</small></div><div className="atlas-modern-header-tools"><Link href="/appearance" aria-label="Appearance"><Palette size={19}/></Link></div></header>
  <div className="atlas-modern-hero"><div className="atlas-modern-overline"><Heart size={14}/> A LIVING MAP</div><h1>The Cartography of Us</h1><p>Two independent perspectives, one shared space.</p></div>
