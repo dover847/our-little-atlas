@@ -22,10 +22,11 @@ async function api(action:string,body?:Record<string,unknown>){
  const response=await fetch("/api/legacy/"+action,{cache:"no-store",...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
  const data=await response.json();if(!response.ok)throw Error(data.error||"Atlas unavailable");return data;
 }
-export function Cartography(){
+export function Cartography({initialItemId}:{initialItemId?:string}={}){
+ const initial=initialItemId?itemIndex.get(initialItemId):undefined;
  const [lang,setLang]=useState<Lang>("en"),[archive,setArchive]=useState<Archive|null>(null),[error,setError]=useState(""),[message,setMessage]=useState("");
- const [mode,setMode]=useState<"visual"|"explore"|"notes"|"history"|"guide">("visual");
- const [groupId,setGroupId]=useState("dimensions"),[itemId,setItemId]=useState("d1"),[query,setQuery]=useState(""),[draft,setDraft]=useState<Draft|null>(null);
+ const [mode,setMode]=useState<"visual"|"explore"|"notes"|"history"|"guide">(initial?"explore":"visual");
+ const [groupId,setGroupId]=useState(initial?.group.id||"dimensions"),[itemId,setItemId]=useState(initial?.item.id||"d1"),[query,setQuery]=useState(""),[draft,setDraft]=useState<Draft|null>(null);
  const [busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[noteBusy,setNoteBusy]=useState(false),[commentBusy,setCommentBusy]=useState(false);
  const [scope,setScope]=useState("individual"),[title,setTitle]=useState(""),[text,setText]=useState(""),[filter,setFilter]=useState("all"),[comment,setComment]=useState("");
  const [print,setPrint]=useState(false);
