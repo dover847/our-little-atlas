@@ -54,7 +54,7 @@ function Garden({items,answers,selected,onSelect,moving,zh,loaded}:{items:Item[]
   {petals.map(p=><ellipse key={p.id} cx={p.x} cy={p.y} rx="2" ry=".9" transform={"rotate("+p.angle+" "+p.x+" "+p.y+")"} fill={p.color} opacity={Math.max(0,p.life)*.85} pointerEvents="none"/>)}
  </svg>;
 }
-export default function NeuralGarden(){
+export default function NeuralGarden({official=false}:{official?:boolean}={}){
  const [archive,setArchive]=useState<{cartography?:{answers?:Answers}}|null>(null),[error,setError]=useState("");
  const [groupId,setGroupId]=useState("dimensions"),[page,setPage]=useState(0),[selected,setSelected]=useState("d1"),[zh,setZh]=useState(false),[paused,setPaused]=useState(false),[query,setQuery]=useState("");
  const reduced=useReducedMotion(),moving=!paused&&!reduced;
@@ -68,8 +68,9 @@ export default function NeuralGarden(){
  function go(g:Group,id?:string){const index=g.items.findIndex(i=>i.id===id);setGroupId(g.id);setPage(Math.floor(Math.max(0,index)/pageSize));setSelected(id||g.items[0].id);setQuery("")}
  function changePage(p:number){setPage(p);setSelected(group.items[p*pageSize].id)}
  return <main className="ng-page" lang={zh?"zh-Hans":"en"}>
- <header className="ng-header"><Link href="/universe">← {t("Living Universe","联结宇宙")}</Link><span>ATLAS / 04</span><button onClick={()=>setZh(v=>!v)}>{zh?"EN":"中文"}</button></header>
+ <header className="ng-header"><Link href="/home">← {t("Atlas home","地图首页")}</Link><span>ATLAS / 04</span><button onClick={()=>setZh(v=>!v)}>{zh?"EN":"中文"}</button></header>
  <section className="ng-intro"><p className="ng-kicker">{t("THE CARTOGRAPHY OF US / NEURAL GARDEN","联结地图 / 心灵花园")}</p><h1>{t("A garden of","一座生长的")}<br/><em>{t("understanding.","理解花园。")}</em></h1><p>{t("Every concept has two independent roots. Open a bloom to discover what each of you has chosen to share.","每个概念有两个独立的根。打开花朵，探索彼此主动分享的视角。")}</p></section>
+ <div className="ng-toolbar"><Link className="ng-open" href="/atlas/cartography?view=classic">{t("Classic view · Notes & history","经典视图 · 笔记与历史")} ↗</Link></div>
  <section className="ng-toolbar"><label>{t("Choose a territory","选择领域")}<select value={group.id} onChange={e=>{const g=groups.find(g=>g.id===e.target.value);if(g)go(g)}}>{groups.map(g=><option key={g.id} value={g.id}>{t(g.en,g.zh)}</option>)}</select></label><label>{t("Find a concept","查找概念")}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Trust, goodwill, freedom…","信任、善意、自由……")}/></label>{query.trim()&&<div className="ng-results">{results.length?results.map(r=><button key={r.item.id} onClick={()=>go(r.group,r.item.id)}>{t(r.item.en,r.item.zh)}<small>{t(r.group.en,r.group.zh)}</small></button>):<p>{t("No matching concepts","没有匹配的概念")}</p>}</div>}</section>
  {error&&<p className="ng-notice" role="alert">{error} {t("Retrying automatically.","自动重试。")}</p>}{!archive&&!error&&<p className="ng-notice" role="status">{t("Loading your saved perspectives…","正在加载双方的视角……")}</p>}
  <div className="ng-stage"><div className="ng-stage-heading"><span>{t(group.en,group.zh)}</span><button disabled={!!reduced} aria-pressed={!moving} onClick={()=>setPaused(p=>!p)}>{reduced?t("Reduced motion","减少动态"):paused?t("Resume","继续"):t("Pause","暂停")}</button></div>
@@ -80,6 +81,6 @@ export default function NeuralGarden(){
  <AnimatePresence mode="wait"><motion.section key={item.id} className="ng-reading" initial={moving?{opacity:0,y:10}:false} animate={{opacity:1,y:0}} exit={moving?{opacity:0,y:-6}:undefined} transition={{duration:moving?.23:0}}><p className="ng-kicker">{t("A CLOSER LOOK","深入探索")}</p><h2>{t(item.en,item.zh)}</h2>{item.prompt&&<p className="ng-prompt">{zh?(item.prompt.split(" / ")[1]||item.prompt):item.prompt.split(" / ")[0]}</p>}
  <div className="ng-perspectives">{people.map((p,i)=>{const a=answers[item.id]?.[p],choice=catalog.choices.find(c=>c[0]===a?.choice);return <article key={p}><span style={{color:i?green:gold}}>{p}</span><p>{!archive?t("Awaiting data","等待数据"):choice?t(choice[1],choice[2]):a?t("Reflection recorded","已记录感想"):t("Not recorded yet","尚未记录")}</p>{a?.reflection&&<p className="ng-reflection">{a.reflection}</p>}{a?.at&&<small>{new Date(a.at).toLocaleDateString()}</small>}</article>})}</div>
  <Link className="ng-open" href={"/atlas/cartography?item="+encodeURIComponent(item.id)}>{t("Open this concept · Add a reflection","打开概念 · 记录感想")} ↗</Link></motion.section></AnimatePresence>
- <footer>{t("EXPERIMENT 04 · NEURAL GARDEN","实验 04 · 心灵花园")}<br/>{t("Each bloom is equal. Branches and light indicate navigation and recorded perspectives, never relationship strength or emotional scores. No stored answers are changed by playing with the garden.","每朵花平等。枝叶和光芒仅表示导航与记录，不表示关系强度或情绪评分。互动不会修改保存的回答。")}</footer>
+ <footer>{official?t("CARTOGRAPHY · NEURAL GARDEN","联结地图 · 心灵花园"):t("EXPERIMENT 04 · NEURAL GARDEN","实验 04 · 心灵花园")}<br/>{t("Each bloom is equal. Branches and light indicate navigation and recorded perspectives, never relationship strength or emotional scores. No stored answers are changed by playing with the garden.","每朵花平等。枝叶和光芒仅表示导航与记录，不表示关系强度或情绪评分。互动不会修改保存的回答。")}</footer>
  </main>
 }
