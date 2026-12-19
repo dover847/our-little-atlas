@@ -65,6 +65,7 @@ export default async function AtlasWriting(){
    <Link href="/appearance"><Palette size={17}/>Appearance</Link>
   </nav>
   <main className="atlas-modern-main atlas-writing-body">
+   <section className="atlas-feature-panel" style={{marginBottom:12}}><div className="atlas-feature-heading"><Feather/><div><h2>Living Ink · 流动墨迹</h2><p>Read your shared pages with interactive ink and paper.</p></div></div><Link className="auth-back" style={{marginTop:10}} href="/ink-lab">Enter the reading room ↗</Link></section>
    <section className="atlas-feature-panel">
     <WritingStudio spaceId={spaceId} userId={user.id} entries={writing.data as Writing[]}
      revisions={revisions.data as WritingRevision[]}/>
