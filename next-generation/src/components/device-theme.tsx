@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import {motion,useReducedMotion} from "motion/react";
 
 const choices=[
  {id:"shared",name:"Shared atmosphere",zh:"共享氛围",description:"Follow your shared colors",colors:["#fffaf6","#f5dbe2","#c99477"]},
@@ -34,6 +35,7 @@ export function DeviceThemeSync(){
 }
 export function DeviceThemePicker(){
  const [theme,setTheme]=useState<Theme>("shared");
+ const reducedMotion=useReducedMotion();
  const [message,setMessage]=useState("");
  useEffect(()=>{const sync=()=>setTheme(getTheme());sync();window.addEventListener("storage",sync);return()=>window.removeEventListener("storage",sync);},[]);
  function choose(next:Theme){
@@ -44,11 +46,11 @@ export function DeviceThemePicker(){
  return <section className="app-option-section atlas-device-picker">
   <div className="app-option-title"><div><h2>Whole-app appearance</h2><p>全局主题 · Personal to this device. Changes immediately.</p></div></div>
   <div className="atlas-device-grid" role="group" aria-label="Whole-app appearance">
-   {choices.map(p=><button key={p.id} type="button" className="atlas-device-choice" aria-pressed={theme===p.id} onClick={()=>choose(p.id)}>
+   {choices.map(p=><motion.button key={p.id} type="button" whileTap={reducedMotion?undefined:{scale:0.98}} transition={{duration:0.15}} className="atlas-device-choice" aria-pressed={theme===p.id} onClick={()=>choose(p.id)}>
     <span className="atlas-device-swatch" aria-hidden="true" style={{background:p.colors[0]}}><i style={{background:p.colors[1]}}/><i style={{background:p.colors[2]}}/></span>
     <strong>{p.name}</strong><small>{p.zh} · {p.description}</small>
     {theme===p.id&&<span className="atlas-device-selected">✓ Selected</span>}
-   </button>)}
+   </motion.button>)}
   </div><p className="atlas-device-help">Your shared photographs, memories and shared atmosphere stay unchanged. Pick Shared atmosphere to follow the colors you both save.</p>
   {message&&<p className="atlas-device-help" role="status">{message}</p>}
  </section>;
