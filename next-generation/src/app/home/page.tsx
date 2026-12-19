@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PresencePulse } from "@/components/presence-pulse";
 import { SharedThemeSync } from "@/components/shared-theme-sync";
 import { SharedProfileMini } from "@/components/shared-profile-mini";
+import {LivingAtlasNav} from "@/components/living-atlas-nav";
 import "./home.css";
 
 export const dynamic = "force-dynamic";
@@ -121,9 +122,10 @@ export default async function AtlasHome() {
         </section>
 
         <section className="ala-features" aria-label="Our shared Atlas features">
+          <div style={{marginBottom:12,borderRadius:12,overflow:"hidden"}}><LivingAtlasNav/></div>
           <Link href="/universe" className="ala-recent-card" style={{marginBottom:12,minHeight:76}}><div className="ala-recent-symbol"><Orbit size={27}/></div><div><strong>Living Universe · 联结宇宙</strong><p>Connection constellations · Two skies · Memory stars</p></div><ChevronRight size={17}/></Link>
           <Link href="/edition" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><BookOpen size={25}/></div><div><strong>The Correspondence · 书信</strong><p>Try our editorial test edition · 体验实验版</p></div><ChevronRight size={17}/></Link>
-          <Link href="/atlas/cartography" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Heart size={27}/></div><div><strong>The Cartography of Us</strong><p>我们的联结地图 · Two independent perspectives</p></div><ChevronRight size={17}/></Link>
+          <Link href="/atlas/cartography" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Heart size={27}/></div><div><strong>Neural Garden · 心灵花园</strong><p>The Cartography of Us · Two independent perspectives</p></div><ChevronRight size={17}/></Link>
           <Link href="/atlas?tab=play" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Orbit size={27}/></div><div><strong>Play Together · 一起玩</strong><p>16 little adventures for two curious minds</p></div><ChevronRight size={17}/></Link>
           <div className="ala-feature-grid">
             {tiles.map(({title,icon:Icon,tab,color})=>(
