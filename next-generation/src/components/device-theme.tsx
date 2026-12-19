@@ -8,6 +8,10 @@ const choices=[
  {id:"rosewood",name:"Rosewood",zh:"玫瑰木",description:"Muted rose and warm plum",colors:["#d7a8ad","#f2d7d5","#8a4058"]},
  {id:"ember",name:"Candlelight",zh:"烛光",description:"Dark cocoa and glowing amber",colors:["#251b19","#432d25","#e9ad74"]},
  {id:"midnight",name:"Midnight garden",zh:"午夜花园",description:"Deep evergreen and soft gold",colors:["#182923","#304039","#e1c08a"]},
+ {id:"starlight",name:"Starlight",zh:"星光",description:"Deep navy, moonlight and soft gold",colors:["#111a2c","#273952","#e9c58a"]},
+ {id:"deepsea",name:"Deep sea",zh:"深海",description:"Dark ocean blue and muted turquoise",colors:["#0d222b","#244551","#8ed2cc"]},
+ {id:"pine",name:"Pine forest",zh:"松林",description:"Deep woodland green and pale gold",colors:["#14231c","#31483a","#eddaa6"]},
+ {id:"indigo",name:"Indigo night",zh:"靛蓝之夜",description:"Blue-violet shadows and lavender",colors:["#191a30","#383951","#c0b4ed"]},
 ] as const;
 type Theme=typeof choices[number]["id"];
 const key="atlas-device-appearance-v1";
