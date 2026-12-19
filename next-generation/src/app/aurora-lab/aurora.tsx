@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {LivingAtlasNav} from "@/components/living-atlas-nav";
 import {useEffect,useRef,useState} from "react";
 import {motion,useReducedMotion} from "motion/react";
 
@@ -117,6 +118,7 @@ export default function Aurora(){
  const colors:readonly [string,string]=preview===null?actual:presets[preview].colors;
  return <main className="au-page" lang={zh?"zh-Hans":"en"}>
   <header className="au-header"><Link href="/universe">← {t("Living Universe","联结宇宙")}</Link><span>ATLAS / 03</span><button onClick={()=>setZh(v=>!v)}>{zh?"EN":"中文"}</button></header>
+  <LivingAtlasNav zh={zh}/>
   <section className="au-intro"><p className="au-kicker">{t("EMOTIONAL WEATHER / LIVING AURORA","情绪天气 / 流动极光")}</p><h1>{t("Two skies.","两片天空。")}<br/><em>{t("One horizon.","同一条地平线。")}</em></h1><p>{t("Two colors, freely shared. Touch the light and watch it flow.","两种自由分享的颜色。触碰光芒，看它流动。")}</p></section>
   <div className="au-stage"><SkyCanvas colors={colors} moving={moving} energy={energy} signal={signal}/><div className="au-overlay"><span>{preview===null?"DANNY":t("LEFT SKY","左侧天空")}</span><span>{preview===null?"MIA":t("RIGHT SKY","右侧天空")}</span></div><div className="au-stage-caption">{t("TOUCH · SWEEP · STIR THE LIGHT","触碰 · 滑动 · 搅动光芒")}</div></div>
   <div className="au-controls"><button className="au-pulse" disabled={!moving} onClick={()=>setSignal(s=>s+1)}>{t("Send a wave of light","送出一道光波")} ✧</button><button disabled={!!reduced} aria-pressed={!moving} onClick={()=>setPaused(v=>!v)}>{reduced?t("Reduced motion","减少动态"):paused?t("Resume","继续"):t("Pause","暂停")}</button></div>
