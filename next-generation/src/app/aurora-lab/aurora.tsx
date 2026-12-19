@@ -23,9 +23,9 @@ const validColor=(v:unknown,fallback:string)=>typeof v==="string"&&/^#[a-fA-F0-9
 function SkyCanvas({colors,moving,energy,signal}:{colors:readonly [string,string];moving:boolean;energy:number;signal:number}){
  const canvas=useRef<HTMLCanvasElement>(null);
  const target=useRef(colors),strength=useRef(energy);
- const pulse=useRef<()=>void>(()=>{});
- useEffect(()=>{target.current=colors},[colors]);
- useEffect(()=>{strength.current=energy},[energy]);
+ const pulse=useRef<()=>void>(()=>{}),redraw=useRef<()=>void>(()=>{});
+ useEffect(()=>{target.current=colors;if(!moving)redraw.current()},[colors,moving]);
+ useEffect(()=>{strength.current=energy;if(!moving)redraw.current()},[energy,moving]);
  useEffect(()=>{if(signal)pulse.current()},[signal]);
  useEffect(()=>{
   const el=canvas.current;if(!el)return;
@@ -87,7 +87,8 @@ function SkyCanvas({colors,moving,energy,signal}:{colors:readonly [string,string
    for(let i=0;i<18;i++){const y=h*.875+i*h*.0065;ctx.strokeStyle=rgba(mix(left,right,.5),.035+(i%4)*.012);ctx.beginPath();const x=w*.5+Math.sin(i*1.7+t*.25)*w*.1;ctx.moveTo(x-w*(.08+i*.005),y);ctx.lineTo(x+w*(.08+i*.005),y);ctx.stroke()}
   }
   function tick(now:number){frame=0;if(disposed||document.hidden)return;const dt=last?Math.min(2,(now-last)/16.667):1;last=now;if(moving)t+=dt/60;paint(now,moving?dt:0);frame=requestAnimationFrame(tick)}
-  function start(){if(!frame&&!disposed&&!document.hidden){last=0;frame=requestAnimationFrame(tick)}}
+  function start(){if(!frame&&!disposed&&!document.hidden&&moving){last=0;frame=requestAnimationFrame(tick)}}
+  redraw.current=()=>paint(performance.now(),0);
   function position(e:PointerEvent){const r=el!.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
   function down(e:PointerEvent){if(!moving||pointer||e.button!==0)return;const p=position(e),now=performance.now();pointer={id:e.pointerId,...p,lastX:p.x,lastY:p.y,lastAt:now};trails=[{...p,at:now,color:mix(left,right,p.x/w)}];impulse(p.x,p.y,now,1.25);el!.setPointerCapture(e.pointerId);}
   function move(e:PointerEvent){if(!pointer||e.pointerId!==pointer.id||!moving)return;const p=position(e),now=performance.now();pointer.x=p.x;pointer.y=p.y;if(now-pointer.lastAt>80&&Math.hypot(p.x-pointer.lastX,p.y-pointer.lastY)>18){impulse(p.x,p.y,now,.66);pointer.lastAt=now;pointer.lastX=p.x;pointer.lastY=p.y;}const end=trails[trails.length-1];if(!end||Math.hypot(p.x-end.x,p.y-end.y)>5){trails.push({...p,at:now,color:mix(left,right,Math.max(0,Math.min(1,p.x/w)))});if(trails.length>60)trails.shift()}}
@@ -95,7 +96,7 @@ function SkyCanvas({colors,moving,energy,signal}:{colors:readonly [string,string
   function visibility(){if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;pointer=null;waves=[];trails=[];}else start()}
   const observer=new ResizeObserver(resize);observer.observe(el);resize();start();
   el.addEventListener("pointerdown",down);el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);el.addEventListener("lostpointercapture",up);document.addEventListener("visibilitychange",visibility);
-  return()=>{disposed=true;if(frame)cancelAnimationFrame(frame);observer.disconnect();pulse.current=()=>{};el.removeEventListener("pointerdown",down);el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);el.removeEventListener("lostpointercapture",up);document.removeEventListener("visibilitychange",visibility)};
+  return()=>{disposed=true;if(frame)cancelAnimationFrame(frame);observer.disconnect();pulse.current=()=>{};redraw.current=()=>{};el.removeEventListener("pointerdown",down);el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);el.removeEventListener("lostpointercapture",up);document.removeEventListener("visibilitychange",visibility)};
  },[moving]);
  return <canvas ref={canvas} className="au-canvas" aria-label="Two aurora curtains in your selected colors. Drag to stir the light."/>
 }
