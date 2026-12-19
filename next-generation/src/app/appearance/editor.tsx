@@ -1,7 +1,7 @@
 "use client";
 import { ChangeEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Camera, ChevronRight, Heart, ImagePlus, Palette, RefreshCcw, SlidersHorizontal, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Camera, ChevronRight, Heart, ImagePlus, Palette, RefreshCcw, SlidersHorizontal, Trash2 } from "lucide-react";
 import { DeviceThemePicker } from "@/components/device-theme";
 import { SharedThemeSync } from "@/components/shared-theme-sync";
 import { PresencePulse } from "@/components/presence-pulse";
@@ -120,6 +120,7 @@ export function AppearanceEditor({spaceId}:{spaceId:string}){
     <div className="app-settings-eyebrow"><Palette size={15}/> A SHARED LOOK FOR OUR WORLD</div>
     <h1>Make it feel<br/><em>like us.</em></h1>
     <p className="app-settings-lede">Choose the colors and photographs of our little world. Whatever you or Mia saves here becomes the setting on both phones until one of you changes it again.</p>
+    <section className="app-option-section"><div className="app-option-title"><div><h2>The Correspondence · 书信</h2><p>Experimental editorial home · 实验版首页</p></div><BookOpen size={20}/></div><p style={{fontSize:13,lineHeight:1.6,marginBottom:12}}>Try a literary alternative to your Atlas home. Your current theme, memories and shared settings stay unchanged.</p><Link className="app-save" href="/edition">Open test edition <ChevronRight size={18}/></Link></section>
     <DeviceThemePicker/>
     <section className="app-preview" style={{"--preview-color":accent,"--preview-tint":selected.color} as React.CSSProperties}>
      <div className="app-preview-back" style={{backgroundImage: preview?"url("+JSON.stringify(preview)+")":background?"url("+JSON.stringify(background)+")":"none"}}/>
