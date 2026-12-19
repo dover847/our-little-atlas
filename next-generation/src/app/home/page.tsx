@@ -123,6 +123,7 @@ export default async function AtlasHome() {
 
         <section className="ala-features" aria-label="Our shared Atlas features">
           <div style={{marginBottom:12,borderRadius:12,overflow:"hidden"}}><LivingAtlasNav/></div>
+          <Link href="/resonance" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Heart size={25}/></div><div><strong>Live Resonance · 共鸣</strong><p>Send a little light across distance</p></div><ChevronRight size={17}/></Link>
           <Link href="/universe" className="ala-recent-card" style={{marginBottom:12,minHeight:76}}><div className="ala-recent-symbol"><Orbit size={27}/></div><div><strong>Living Universe · 联结宇宙</strong><p>Connection constellations · Two skies · Memory stars</p></div><ChevronRight size={17}/></Link>
           <Link href="/edition" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><BookOpen size={25}/></div><div><strong>The Correspondence · 书信</strong><p>Try our editorial test edition · 体验实验版</p></div><ChevronRight size={17}/></Link>
           <Link href="/atlas/cartography" className="ala-recent-card" style={{marginBottom:12,minHeight:70}}><div className="ala-recent-symbol"><Heart size={27}/></div><div><strong>Neural Garden · 心灵花园</strong><p>The Cartography of Us · Two independent perspectives</p></div><ChevronRight size={17}/></Link>
